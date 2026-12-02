@@ -120,6 +120,6 @@ export const song: Song = {
     {at: 214.8, bg: 'bosphorus', cast: trio('dogg', {shadow: true, scale: 0.7}), cam: 'panR', grade: 'cold'},
     {at: 225.4, bg: 'skyline', cam: 'pull', grade: 'cold'},
   ],
-  // add file names here once the polished clips exist in public/songs/yedi-tepe/clips/
-  clips: [],
+  // polished Higgsfield clips present in public/songs/yedi-tepe/clips/ (remove a name to fall back to the 2.5D stage)
+  clips: ['mnm_1.mp4', 'mnm_2.mp4', 'dogg_1.mp4', 'pak_1.mp4', 'pak_2.mp4', 'dogg_2.mp4'],
 };
