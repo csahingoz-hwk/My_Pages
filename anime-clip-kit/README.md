@@ -1,0 +1,65 @@
+# anime-clip-kit
+
+Reusable 2.5D anime music-clip engine. One song file drives everything: beats, lyrics, shots.
+
+| Layer | Tool | What it does |
+|---|---|---|
+| Timing | Suno analysis + lyric alignment | Beat map and line timings, typed into the song file |
+| Stage | three.js via `@remotion/three` | Parallax plates, character cutouts, snow, haze, camera moves |
+| Edit | Remotion | Shot sequencing on the beat, karaoke captions, titles, audio |
+| Art | Any image model | Character sheets, cutouts, background plates |
+| Polish | Higgsfield (Wan 2.7) | Lip-synced close-ups dropped into chosen shots |
+
+## Run
+
+```bash
+npm install
+npm run studio                              # preview and scrub
+npm run still -- yedi-tepe out/f.png --frame=1760
+npm run render -- yedi-tepe out/clip.mp4    # full render (about 4 frames/sec on a 4-core box without GPU)
+```
+
+## The cast (shared across clips)
+
+`src/characters.ts` holds each character's name, caption colour and **lock paragraph** - paste the lock
+and `STYLE_LOCK` verbatim into every image prompt so the character never drifts.
+
+`public/characters/<id>/`
+
+| File | Use |
+|---|---|
+| `sheet.jpg` | Model sheet: turnaround, expressions, palette. Reference image for every new pose. |
+| `cut_closed.png` / `cut_open.png` | Same pose, mouth closed / open. The engine swaps them for limited-animation lipsync. |
+| `closeup.jpg` | 16:9 close-up, the start frame for AI lipsync clips. |
+
+Current cast: `mnm` (MnM Delisi), `dogg` (Nakarat Dogg), `pak` (TurkPak).
+
+## Make a clip for another song
+
+1. **Add the audio**: `public/songs/<id>/song.mp3`. For accurate mouth sync also add `vocals.mp3` (isolated vocals).
+2. **Build the mouth envelope**: `npm run envelope -- public/songs/<id>/vocals.mp3 24 src/songs/<id>.env.json`
+   (no vocal stem? use `song.mp3` and add `band` as a 4th argument).
+3. **Write `src/songs/<id>.ts`**: copy `yedi-tepe.ts`. Fill `beatAnchors` (two `[beatIndex, seconds]` pairs are enough for a
+   steady tempo), `lines` (start, end, singer, text) and `shots`.
+4. **Add plates**: `public/songs/<id>/bg/<name>.jpg`, 16:9, about 2560 px wide, no characters.
+5. **Register it** in `src/songs/index.ts`.
+6. **Polish (optional)**: give a shot a `video: 'name.mp4'`, run `npx tsx tools/lipsync-audio.mts <id>` to cut the matching vocal
+   segments, generate each clip from the singer's `closeup.jpg` plus its segment, save it to
+   `public/songs/<id>/clips/` and list the file name in `song.clips`. Unlisted shots fall back to the 2.5D stage.
+
+## Shot fields
+
+| Field | Values |
+|---|---|
+| `at` | start in seconds; snapped to the nearest beat (set `snap: false` to keep it exact) |
+| `bg` | plate name |
+| `cast` | `[{id, x, scale, flip, shadow, enter}]` - `shadow` draws a silhouette, `enter` is `left`/`right`/`rise` |
+| `singer` | whose mouth moves and who gets the glow; the others are dimmed |
+| `cam` | `static` `push` `pull` `panL` `panR` `crane` `orbit` |
+| `grade` | `cold` `warm` `mono` `dawn` |
+| `fx` | `flash` `lightning` `speedlines` |
+| `energy` | 0..1, how hard the camera hits the beat |
+| `tag` | character id for a name tag |
+| `video` | polished clip that replaces the stage for this shot |
+
+`npx tsx tools/shots.mts <id>` prints the resolved shot table.

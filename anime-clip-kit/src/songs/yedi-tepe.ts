@@ -83,7 +83,7 @@ export const song: Song = {
     {at: 15.56, bg: 'street', cast: [{id: 'mnm', x: 0.6, enter: 'left'}], cam: 'push', tag: 'mnm'},
     // verse 1 - mnm
     {at: 19.9, video: 'mnm_1.mp4', bg: 'street', cast: [{id: 'mnm', scale: 1.25}], singer: 'mnm', cam: 'push', energy: 0.6},
-    {at: 24.4, bg: 'street', cast: [{id: 'mnm', x: -2.2}], singer: 'mnm', cam: 'orbit', fx: ['lightning']},
+    {at: 23.5, bg: 'street', cast: [{id: 'mnm', x: -2.2}], singer: 'mnm', cam: 'orbit', fx: ['lightning']},
     {at: 29.4, bg: 'bosphorus', cast: [{id: 'mnm', x: -2.8, scale: 0.95}], singer: 'mnm', cam: 'panR'},
     {at: 34.9, bg: 'pier', cast: [{id: 'mnm', x: 2.6, flip: true}], singer: 'mnm', cam: 'panL'},
     {at: 39.6, bg: 'street', cast: [{id: 'mnm', scale: 1.3}], singer: 'mnm', cam: 'push', grade: 'mono'},
