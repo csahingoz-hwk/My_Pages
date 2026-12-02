@@ -7,8 +7,19 @@ Reusable 2.5D anime music-clip engine. One song file drives everything: beats, l
 | Timing | Suno analysis + lyric alignment | Beat map and line timings, typed into the song file |
 | Stage | three.js via `@remotion/three` | Parallax plates, character cutouts, snow, haze, camera moves |
 | Edit | Remotion | Shot sequencing on the beat, karaoke captions, titles, audio |
-| Art | Any image model | Character sheets, cutouts, background plates |
+| Art | Gemini connector, Nano Banana 2.1 by default | Character sheets, cutouts, background plates, story stills |
 | Polish | fal `minimax/h3-max/lip-sync/image-to-video` | Lip-synced close-ups (still + vocal segment, about $0.05/sec) dropped into chosen shots |
+
+## Tool defaults
+
+| Job | Default | Fallback |
+|---|---|---|
+| Images | Gemini connector (`gemini-nano-banana-2.1`; `gemini-3-pro-image` for complex hero scenes) | kie.ai, then fal.ai |
+| Text to speech | Gemini connection | ElevenLabs |
+| Lipsync close-ups | fal `minimax/h3-max/lip-sync/image-to-video` | kie.ai Kling AI Avatar |
+
+The Gemini connector is text-only and outputs about 1376x768. Use a fallback when an image must follow a reference
+(for example a character sheet) or needs 2K.
 
 ## Run
 
