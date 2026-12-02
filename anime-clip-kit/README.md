@@ -8,7 +8,7 @@ Reusable 2.5D anime music-clip engine. One song file drives everything: beats, l
 | Stage | three.js via `@remotion/three` | Parallax plates, character cutouts, snow, haze, camera moves |
 | Edit | Remotion | Shot sequencing on the beat, karaoke captions, titles, audio |
 | Art | Any image model | Character sheets, cutouts, background plates |
-| Polish | Higgsfield (Wan 2.7) | Lip-synced close-ups dropped into chosen shots |
+| Polish | fal `minimax/h3-max/lip-sync/image-to-video` | Lip-synced close-ups (still + vocal segment, about $0.05/sec) dropped into chosen shots |
 
 ## Run
 
@@ -63,3 +63,20 @@ Current cast: `beanie`, `fedora`, `bandana` (named after their headwear; give th
 | `video` | polished clip that replaces the stage for this shot |
 
 `npx tsx tools/shots.mts <id>` prints the resolved shot table.
+
+## Changing a finished clip without a full re-render
+
+`npx tsx tools/patch-render.mts <id> out/clip.mp4 out/clip-v2.mp4 clips` re-renders only the shots that play a polished
+clip and splices them into the existing render. Give frame ranges instead of `clips` (for example `0-249 5424-5673`)
+to patch anything else.
+
+## Lipsync notes (tested December 2026 on one 5-second rap shot)
+
+| Route | Price/sec | Result |
+|---|---|---|
+| fal MiniMax H3 lip-sync (still + audio) | $0.05 | Chosen: lively mouth, closes in silence, body a little stiff |
+| kie.ai Kling AI Avatar Standard / Pro | $0.05 / $0.10 | Very stable, smaller mouth movement |
+| Higgsfield Wan 2.7 + Sync 3 | about $0.20 | Most expressive, 4x the price |
+| Higgsfield Wan 2.7 alone | about $0.06 | Mouth keeps moving through silences |
+
+`node tools/sync-check.mjs <clip.mp4> <vocal.mp3>` gives a rough check that the mouth follows the voice.

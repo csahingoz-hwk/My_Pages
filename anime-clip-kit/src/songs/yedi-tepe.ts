@@ -119,6 +119,6 @@ export const song: Song = {
     {at: 214.8, bg: 'bosphorus', cast: trio('fedora', {shadow: true, scale: 0.7}), cam: 'panR', grade: 'cold'},
     {at: 225.4, bg: 'skyline', cam: 'pull', grade: 'cold'},
   ],
-  // polished Higgsfield clips present in public/songs/yedi-tepe/clips/ (remove a name to fall back to the 2.5D stage)
+  // polished lipsync clips present in public/songs/yedi-tepe/clips/ (remove a name to fall back to the 2.5D stage)
   clips: ['beanie_1.mp4', 'beanie_2.mp4', 'fedora_1.mp4', 'bandana_1.mp4', 'bandana_2.mp4', 'fedora_2.mp4'],
 };

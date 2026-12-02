@@ -208,7 +208,8 @@ export const Stage: React.FC<{shot: Shot; song: Song; env: number[]; from: numbe
   return (
     <AbsoluteFill style={{backgroundColor: '#05070b'}}>
       {useVideo ? (
-        <AbsoluteFill style={{transform: `scale(${1.03 + 0.05 * p + punch * 0.012})`}}>
+        // slow push-in plus a small bob and sway on the beat, so a static AI close-up still grooves with the track
+        <AbsoluteFill style={{transform: `translateY(${-pulse * energy * 6}px) rotate(${Math.sin((beat * Math.PI) / 2) * 0.35}deg) scale(${1.06 + 0.05 * p + punch * 0.012})`}}>
           <OffthreadVideo muted src={staticFile(`${song.dir}/clips/${shot.video}`)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
         </AbsoluteFill>
       ) : null}
