@@ -32,7 +32,7 @@ and `STYLE_LOCK` verbatim into every image prompt so the character never drifts.
 | `cut_closed.png` / `cut_open.png` | Same pose, mouth closed / open. The engine swaps them for limited-animation lipsync. |
 | `closeup.jpg` | 16:9 close-up, the start frame for AI lipsync clips. |
 
-Current cast: `mnm` (MnM Delisi), `dogg` (Nakarat Dogg), `pak` (TurkPak).
+Current cast: `beanie`, `fedora`, `bandana` (named after their headwear; give them your own stage names in `src/characters.ts`).
 
 ## Make a clip for another song
 

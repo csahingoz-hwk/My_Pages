@@ -12,20 +12,20 @@ export const STYLE_LOCK =
   '1990s hand-drawn TV anime cel style, hip-hop street-anime aesthetic, bold clean black ink outlines, flat cel shading with hard-edged two-tone shadows, limited muted palette with deep teal-blue shadows and warm amber highlights, slightly gritty, 2D illustration, not photorealistic, not 3D, no text, no captions, no watermark.';
 
 export const characters: Record<string, Character> = {
-  mnm: {
-    name: 'MnM Delisi',
+  beanie: {
+    name: 'Beanie',
     color: '#6fd6ff',
     height: 1,
     lock: 'A lean young man in his mid-20s, pale skin, narrow sharp face, intense blue-grey eyes, furrowed dark brows, clean-shaven; black ribbed knit beanie pulled low; oversized charcoal-grey pullover hoodie with white drawstrings; black fingerless gloves; black baggy jeans; white sneakers.',
   },
-  dogg: {
-    name: 'Nakarat Dogg',
+  fedora: {
+    name: 'Fedora',
     color: '#ffb84a',
     height: 1.07,
     lock: 'A very tall, lanky Black man in his 40s, long narrow face, thin moustache and goatee, calm half-smile; dark charcoal wide-brim fedora hat; round amber-tinted sunglasses; ankle-length olive-brown trench coat worn open over a dark green turtleneck; dark trousers, black leather shoes; he carries a vintage chrome ribbon microphone.',
   },
-  pak: {
-    name: 'TurkPak',
+  bandana: {
+    name: 'Bandana',
     color: '#ff5f78',
     height: 1.02,
     lock: 'An athletic broad-shouldered man in his late 20s, warm olive-tan skin, strong jaw, thin moustache and light chin stubble, dark intense eyes, thick brows; dark burgundy paisley bandana tied around his head with the knot at the front; black leather bomber jacket worn open over a white ribbed tank top; silver chain necklace; dark cargo trousers, black boots.',

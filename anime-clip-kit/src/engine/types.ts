@@ -47,7 +47,8 @@ export type Song = {
   id: string;
   title: string;
   subtitle?: string;
-  artists: string;
+  /** Optional credit line under the title. */
+  artists?: string;
   /** Folder under public/ holding song.mp3, bg/ and clips/. */
   dir: string;
   duration: number;
