@@ -143,6 +143,6 @@ export const song: Song = {
     {at: 207.96, video: 'skyline_sit.mp4', bg: 'skyline', cast: trio('fedora', {shadow: true, scale: 0.7}), cam: 'panR', grade: 'cold'},
     {at: 221.3, bg: 'steppe', cam: 'pull', grade: 'cold'},
   ],
-  // AI video shots (MiniMax H3 from composed stills in stills/). Unlisted shots fall back to the stage.
-  clips: ['kizilay_walk.mp4', 'castle_trio.mp4', 'rooftop_trio.mp4', 'street_walkaway.mp4', 'skyline_sit.mp4'],
+  // AI video shots: lipsync close-ups (fal MiniMax H3 Max lip-sync, closeup stills + vocals) and trio shots (Higgsfield MiniMax H3 from stills/). Unlisted shots fall back to the stage.
+  clips: ['beanie_1.mp4', 'beanie_2.mp4', 'fedora_1.mp4', 'bandana_1.mp4', 'bandana_2.mp4', 'fedora_2.mp4', 'kizilay_walk.mp4', 'castle_trio.mp4', 'rooftop_trio.mp4', 'street_walkaway.mp4', 'skyline_sit.mp4'],
 };
