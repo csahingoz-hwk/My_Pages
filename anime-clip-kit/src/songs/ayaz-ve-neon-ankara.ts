@@ -30,7 +30,6 @@ export const song: Song = {
   id: 'ayaz-ve-neon-ankara',
   title: 'Ayaz ve Neon',
   subtitle: 'Ankara',
-  artists: 'MnM Delisi × TurkPak × Nakarat Dogg',
   dir: 'songs/ayaz-ve-neon-ankara',
   duration: 230.83,
   fps: 24,

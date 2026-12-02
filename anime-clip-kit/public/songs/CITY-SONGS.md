@@ -1,15 +1,16 @@
 # City songs: captions and timestamps
 
 Each folder has `captions.json` (line text, start/end seconds, section, singer) and `captions.srt`.
+Voice names from Suno are not used anywhere in the clips (copyright); credit the cast by their own stage names.
 Timings come from Suno's word alignment (December 2026). All three songs share the same structure and the same three voices:
 
 | Voice in the song | Sings | Suggested cast member |
 |---|---|---|
-| tenor-rapper (high, nasal; "MnM Delisi") | Verse 1 | **beanie** |
-| baritone-rapper (punchy, husky; "TurkPak") | Verse 2 | **bandana** |
-| gospel-singer (deep bass-baritone; "Nakarat Dogg") | Choruses, bridge, outro | **fedora** |
+| tenor-rapper (high, nasal) | Verse 1 | **beanie** |
+| baritone-rapper (punchy, husky) | Verse 2 | **bandana** |
+| gospel-singer (deep bass-baritone) | Choruses, bridge, outro | **fedora** |
 
-## Ayaz ve Neon - Ankara (MnM Delisi × TurkPak × Nakarat Dogg)
+## Ayaz ve Neon - Ankara
 
 [Suno](https://suno.com/s/UaVLsuptPNv3kCEc) · 230.8 s · 98 BPM · folder `ayaz-ve-neon-ankara/`
 
@@ -25,7 +26,7 @@ Timings come from Suno's word alignment (December 2026). All three songs share t
 | Outro | 3:07.4 | 3:26.4 | fedora |
 | Instrumental outro | 3:26.4 | 3:50.8 | (instrumental) |
 
-## Kordon'da Barut - İzmir (MnM Delisi × TurkPak × Nakarat Dogg)
+## Kordon'da Barut - İzmir
 
 [Suno](https://suno.com/s/fEPr4jExw58mvQ0P) · 221.6 s · 94 BPM · folder `kordonda-barut-izmir/`
 
