@@ -59,7 +59,6 @@ export const Titles: React.FC<{song: Song}> = ({song}) => {
       <div style={{textAlign: 'center', transform: `scale(${grow})`, fontFamily: FONT, textTransform: 'uppercase', color: '#f4f6fa', textShadow: OUTLINE}}>
         <div style={{fontSize: 104, letterSpacing: 6, lineHeight: 1}}>{song.title}</div>
         {song.subtitle ? <div style={{fontSize: 40, letterSpacing: 26, marginTop: 14, color: '#ffb84a'}}>{song.subtitle}</div> : null}
-        {song.artists ? <div style={{fontSize: 24, letterSpacing: 5, marginTop: 26, opacity: interpolate(t, [a + 0.9, a + 1.5], [0, 0.9], clamp)}}>{song.artists}</div> : null}
       </div>
     </AbsoluteFill>
   );
