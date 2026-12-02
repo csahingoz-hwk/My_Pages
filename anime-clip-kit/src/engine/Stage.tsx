@@ -26,42 +26,64 @@ const canvasTex = (draw: (g: CanvasRenderingContext2D, s: number) => void) => {
   return new THREE.CanvasTexture(c);
 };
 
-/** Moves the camera through the shot. Runs in the render phase so the frame is never one step behind. */
-const Rig: React.FC<{move: CameraMove; p: number; punch: number; t: number}> = ({move, p, punch, t}) => {
+/**
+ * Moves the camera through the shot. Runs in the render phase so the frame is never one step behind.
+ * Shots with a cast orbit around it for parallax; plate-only shots (`flat`) get a classic slide-and-zoom across the painting.
+ */
+const Rig: React.FC<{move: CameraMove; p: number; punch: number; t: number; flat: boolean}> = ({move, p, punch, t, flat}) => {
   const camera = useThree((s) => s.camera);
+  const side = move === 'panR' ? 1 : -1;
   let x = 0;
   let y = 0;
-  let z = CAM_Z - 0.2 * p;
+  let z = CAM_Z - (flat ? 0.6 : 0.2) * p;
   let lx = 0;
   let ly = 0;
-  if (move === 'push') z = CAM_Z - 1.1 * p;
-  if (move === 'pull') z = CAM_Z - 1.1 * (1 - p);
-  if (move === 'panL' || move === 'panR') {
-    x = (move === 'panR' ? 1 : -1) * (p * 2 - 1) * 0.95;
-    lx = x * 0.45;
-    z = CAM_Z - 0.5;
-  }
-  if (move === 'crane') {
-    y = -0.1 + 0.8 * p;
-    ly = y * 0.45;
-    z = CAM_Z - 0.4 - 0.5 * p;
-  }
-  if (move === 'orbit') {
-    x = (p * 2 - 1) * 1.5;
-    z = CAM_Z - 0.6;
+  if (flat) {
+    if (move === 'push') z = CAM_Z - 2 * p;
+    if (move === 'pull') z = CAM_Z - 2 * (1 - p);
+    if (move === 'panL' || move === 'panR') {
+      x = side * (p * 2 - 1) * 1.2;
+      z = CAM_Z - 0.4 - 0.5 * p;
+    }
+    if (move === 'crane') {
+      y = -0.6 + 1.2 * p;
+      z = CAM_Z - 0.4 - 0.6 * p;
+    }
+    if (move === 'orbit') {
+      x = (p * 2 - 1) * 0.9;
+      y = (1 - p * 2) * 0.35;
+      z = CAM_Z - 0.3 - 0.9 * p;
+    }
+  } else {
+    if (move === 'push') z = CAM_Z - 1.1 * p;
+    if (move === 'pull') z = CAM_Z - 1.1 * (1 - p);
+    if (move === 'panL' || move === 'panR') {
+      x = side * (p * 2 - 1) * 0.95;
+      lx = x * 0.45;
+      z = CAM_Z - 0.5;
+    }
+    if (move === 'crane') {
+      y = -0.1 + 0.8 * p;
+      ly = y * 0.45;
+      z = CAM_Z - 0.4 - 0.5 * p;
+    }
+    if (move === 'orbit') {
+      x = (p * 2 - 1) * 1.5;
+      z = CAM_Z - 0.6;
+    }
   }
   // hand-held drift + a small punch-in on the beat
   x += Math.sin(t * 1.3) * 0.03;
   y += Math.sin(t * 1.9 + 1) * 0.025;
   camera.position.set(x, y, z - punch * 0.22);
-  camera.lookAt(lx, ly, 0);
+  camera.lookAt(flat ? x : lx, flat ? y : ly, 0);
   return null;
 };
 
-const Plate: React.FC<{src: string}> = ({src}) => {
+const Plate: React.FC<{src: string; cover: number}> = ({src, cover}) => {
   const tex = useTex(src);
   const img = tex.image as HTMLImageElement;
-  const h = visH(BG_Z) * 1.3;
+  const h = visH(BG_Z) * cover;
   return (
     <mesh position={[0, 0, BG_Z]} renderOrder={0}>
       <planeGeometry args={[(h * img.width) / img.height, h]} />
@@ -199,6 +221,8 @@ export const Stage: React.FC<{shot: Shot; song: Song; env: number[]; from: numbe
   const punch = (bar ? pulse : pulse * 0.35) * energy;
   const p = local / Math.max(1, dur - 1);
   const useVideo = shot.video && song.clips.includes(shot.video);
+  // a painting with nobody on stage: slide and zoom across it instead of orbiting
+  const flat = !useVideo && !shot.cast?.length;
 
   // limited-animation lipsync: mouth flaps "on threes" while the singer's line is running and the voice is loud enough
   const v = env[g] ?? 0;
@@ -214,8 +238,8 @@ export const Stage: React.FC<{shot: Shot; song: Song; env: number[]; from: numbe
         </AbsoluteFill>
       ) : null}
       <ThreeCanvas flat width={width} height={height} camera={{fov: FOV, position: [0, 0, CAM_Z], near: 0.1, far: 100}} style={{position: 'absolute', inset: 0}}>
-        <Rig move={useVideo ? 'static' : (shot.cam ?? 'static')} p={p} punch={useVideo ? 0 : punch} t={t} />
-        {!useVideo && shot.bg ? <Plate src={staticFile(`${song.dir}/bg/${shot.bg}.jpg`)} /> : null}
+        <Rig move={useVideo ? 'static' : (shot.cam ?? 'static')} p={p} punch={useVideo ? 0 : punch} t={t} flat={flat} />
+        {!useVideo && shot.bg ? <Plate src={staticFile(`${song.dir}/bg/${shot.bg}.jpg`)} cover={flat ? 1.15 : 1.3} /> : null}
         {!useVideo ? <Fog z={-3} y={-visH(-3) * 0.3} opacity={0.2} t={t} speed={0.11} /> : null}
         {!useVideo
           ? (shot.cast ?? []).map((c, i) => (
