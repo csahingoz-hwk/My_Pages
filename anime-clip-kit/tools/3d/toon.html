@@ -1,0 +1,93 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Toon 3D</title>
+<style>html,body{margin:0;background:#111;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">
+{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { OutlineEffect } from 'three/addons/effects/OutlineEffect.js';
+
+const params = new URLSearchParams(location.search);
+const W = +(params.get('w') || 1280), H = +(params.get('h') || 720);
+const model = params.get('model') || 'emre.glb';
+const spread = THREE.MathUtils.degToRad(+(params.get('spread') || 0));
+let legBones = [];
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NoToneMapping;
+const effect = new OutlineEffect(renderer, { defaultThickness: 0.0065, defaultColor: [0.05,0.05,0.07] });
+renderer.shadowMap.enabled = true;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xe9e6df);
+const pmrem = new THREE.PMREMGenerator(renderer);
+
+
+const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(2, 4, 3); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+scene.add(key);
+const rim = new THREE.DirectionalLight(0x9fc4ff, 1.4); rim.position.set(-3, 3, -3); scene.add(rim);
+scene.add(new THREE.AmbientLight(0xffffff, 1.2));
+
+const floor = new THREE.Mesh(new THREE.CircleGeometry(3, 64), new THREE.MeshToonMaterial({ color: 0xcfcac0 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+
+const camera = new THREE.PerspectiveCamera(30, W / H, 0.05, 100);
+let mixer = null, center = new THREE.Vector3(), height = 1.78;
+
+new GLTFLoader().load(model, (gltf) => {
+  const root = gltf.scene;
+  const grad = new THREE.DataTexture(new Uint8Array([90,90,90,255, 170,170,170,255, 255,255,255,255]), 3, 1, THREE.RGBAFormat);
+  grad.minFilter = grad.magFilter = THREE.NearestFilter; grad.needsUpdate = true;
+  root.traverse(o => { if (o.isMesh) {
+    const old = o.material;
+    o.material = new THREE.MeshToonMaterial({ map: old.map, color: 0xffffff, gradientMap: grad, side: old.side });
+    o.material.userData.outlineParameters = { thickness: 0.0065, color: [0.05, 0.05, 0.07], alpha: 1 };
+    o.castShadow = true; o.receiveShadow = true; } });
+  const box = new THREE.Box3().setFromObject(root);
+  root.position.y -= box.min.y;
+  root.position.x -= (box.min.x + box.max.x) / 2;
+  root.position.z -= (box.min.z + box.max.z) / 2;
+  scene.add(root);
+  height = box.max.y - box.min.y;
+  center.set(0, height * 0.47, 0);
+  root.traverse(o => { if (o.isBone && /^(Left|Right)UpLeg$/.test(o.name)) legBones.push(o); });
+  if (gltf.animations.length) {
+    mixer = new THREE.AnimationMixer(root);
+    gltf.animations.forEach(c => mixer.clipAction(c).play());
+  }
+  window.__info = { height, clips: gltf.animations.map(c => ({ name: c.name, duration: c.duration })) };
+  window.__ready = true;
+}, undefined, (e) => { window.__error = String(e); });
+
+// Deterministic frame render: t in seconds
+window.renderAt = (t, duration) => {
+  if (mixer) mixer.setTime(t);
+  if (spread && legBones.length) {
+    scene.updateMatrixWorld(true);
+    for (const b of legBones) {
+      const pq = b.parent.getWorldQuaternion(new THREE.Quaternion());
+      const add = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), b.name.startsWith('Left') ? spread : -spread);
+      b.quaternion.premultiply(pq.clone().invert().multiply(add).multiply(pq));
+    }
+  }
+  const a = (t / duration) * Math.PI * 2;
+  const dist = height * 2.4;
+  camera.position.set(Math.sin(a) * dist, height * 0.55, Math.cos(a) * dist);
+  camera.lookAt(center);
+  effect.render(scene, camera);
+};
+</script>
+</body>
+</html>

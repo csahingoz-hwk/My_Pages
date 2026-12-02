@@ -45,6 +45,46 @@ and `STYLE_LOCK` verbatim into every image prompt so the character never drifts.
 
 Current cast: `beanie`, `fedora`, `bandana` (named after their headwear; give them your own stage names in `src/characters.ts`).
 
+## 3D models (December 2026)
+
+Each cast member also has a rigged 3D model in `public/characters/<id>/3d/`. All three share the same
+24-bone Meshy skeleton (`Hips`, `LeftUpLeg`, `RightArm`, ...), so clips can be swapped between them.
+
+| File | Use |
+|---|---|
+| `apose.jpg` | Front + back A-pose drawing the model was built from (anime style, hands empty, no microphone). |
+| `<id>-idle.glb` | Model + rig + idle loop (~4 s). |
+| `<id>-rap.glb` | Same model with a rap gesture loop: beanie `Talk_Passionately`, bandana `Talk_with_Left_Hand_Raised`, fedora `Talk_with_Right_Hand_Open`. |
+| `<id>-walk.glb` | Same model with `Casual_Walk` (~4.2 s loop). |
+| `turntable.mp4` | 360° toon-shaded preview. |
+
+`public/characters/3d-previews/` has the three side by side (`trio-rap.mp4`, `trio-walk.mp4`).
+
+**How they were made:** Gemini (Nano Banana 2.1) drew the A-pose from `sheet.jpg`; Higgsfield
+`meshy_v7_image_to_3d` built the model (30k triangles, PBR off, A-pose, rigging + idle: 47.5 credits);
+Higgsfield `3d_rigging` added each extra clip (8 credits per clip). Find more clips with Higgsfield's
+animation library (678 actions).
+
+**Rendering (`tools/3d/`):** `toon.html` is a Three.js page with cel shading (3-step toon ramp) and black
+outlines to match the clip's drawn look; `render.mjs` records it frame by frame to MP4 with headless Chromium
+and ffmpeg:
+
+```bash
+(cd tools/3d && npm install)
+SPREAD=7 node tools/3d/render.mjs tools/3d/toon.html out/fedora-walk.mp4 8 30 1280 720 /public/characters/fedora/3d/fedora-walk.glb
+```
+
+Run it from the kit folder: `render.mjs` serves that folder, and the model path starts with `/`.
+Arguments: page, output, seconds, fps, width, height, model. The camera orbits once over the clip.
+
+**Known fixes:**
+
+| Character | Problem | Fix |
+|---|---|---|
+| beanie | Meshy painted a dark, hole-like patch on the nape | `tools/3d/fix_beanie_nape.py in.glb out.glb` repaints it (the committed beanie files are already fixed). Re-run it on any new beanie clip. |
+| fedora | The long coat hid the legs, so the auto-rig put the hip joints too close: the walk looks knock-kneed | Render with `SPREAD=7` (opens both upper legs 7° outwards each frame). |
+| bandana | `Hip_Hop_Dance` looked goofy, not like a rapper | Replaced by `Talk_with_Left_Hand_Raised`. |
+
 ## Make a clip for another song
 
 1. **Add the audio**: `public/songs/<id>/song.mp3`. For accurate mouth sync also add `vocals.mp3` (isolated vocals).
