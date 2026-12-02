@@ -1,0 +1,314 @@
+{
+ "title": "Sıfır Bir Ateşi - Adana (Alt Cover)",
+ "suno_id": "d9b787e6-ad70-4736-a791-67f124821fcc",
+ "song_url": "https://suno.com/song/d9b787e6-ad70-4736-a791-67f124821fcc",
+ "share_url": "https://suno.com/s/GVxtode53L8yD2Ja",
+ "duration": 235.2,
+ "bpm": 97,
+ "sections": [
+  {
+   "name": "Intro (instrumental)",
+   "start": 0,
+   "end": 30.3
+  },
+  {
+   "name": "Verse 1",
+   "start": 30.3,
+   "end": 60.7
+  },
+  {
+   "name": "Chorus",
+   "start": 61.4,
+   "end": 97.6
+  },
+  {
+   "name": "Instrumental break",
+   "start": 97.6,
+   "end": 112.0
+  },
+  {
+   "name": "Verse 2",
+   "start": 112.0,
+   "end": 142.4
+  },
+  {
+   "name": "Instrumental groove",
+   "start": 142.4,
+   "end": 151.2
+  },
+  {
+   "name": "Bridge",
+   "start": 151.2,
+   "end": 167.8
+  },
+  {
+   "name": "Final Chorus",
+   "start": 168.1,
+   "end": 202.8
+  },
+  {
+   "name": "Outro",
+   "start": 207.3,
+   "end": 222.6
+  },
+  {
+   "name": "Instrumental outro",
+   "start": 222.6,
+   "end": 235.2
+  }
+ ],
+ "lines": [
+  {
+   "section": "Verse 1",
+   "singer": "tenor-rapper",
+   "start": 30.337,
+   "end": 33.32,
+   "text": "Kırk beş derece sıcak, asfalt erir tabanda,"
+  },
+  {
+   "section": "Verse 1",
+   "singer": "tenor-rapper",
+   "start": 33.32,
+   "end": 35.889,
+   "text": "Hürriyet Mahallesi, barut kokar her yanda!"
+  },
+  {
+   "section": "Verse 1",
+   "singer": "tenor-rapper",
+   "start": 35.977,
+   "end": 38.381,
+   "text": "Dam üstünde tahtalar, uykusuzdur geceler,"
+  },
+  {
+   "section": "Verse 1",
+   "singer": "tenor-rapper",
+   "start": 38.381,
+   "end": 40.642,
+   "text": "Dilimden ateş çıkar, mermi gibi heceler!"
+  },
+  {
+   "section": "Verse 1",
+   "singer": "tenor-rapper",
+   "start": 40.686,
+   "end": 43.062,
+   "text": "Tarlada pamuk bitti, elde kaldı nasırlar,"
+  },
+  {
+   "section": "Verse 1",
+   "singer": "tenor-rapper",
+   "start": 43.144,
+   "end": 45.537,
+   "text": "Bize reva görülen, hep karanlık asırlar!"
+  },
+  {
+   "section": "Verse 1",
+   "singer": "tenor-rapper",
+   "start": 45.616,
+   "end": 48.022,
+   "text": "Yüreğir'den Seyhan'a, zurna yanık çalıyor,"
+  },
+  {
+   "section": "Verse 1",
+   "singer": "tenor-rapper",
+   "start": 48.101,
+   "end": 50.498,
+   "text": "Kravatlı haramiler, hakkımızı alıyor!"
+  },
+  {
+   "section": "Verse 1",
+   "singer": "tenor-rapper",
+   "start": 50.53,
+   "end": 53.0,
+   "text": "Sabır taşı çatladı, şalter attı kafamda,"
+  },
+  {
+   "section": "Verse 1",
+   "singer": "tenor-rapper",
+   "start": 53.07,
+   "end": 55.397,
+   "text": "Korku nedir aramam, en tehlikeli anda!"
+  },
+  {
+   "section": "Verse 1",
+   "singer": "tenor-rapper",
+   "start": 55.397,
+   "end": 57.973,
+   "text": "Mey üfler dertli dertli, bas titretir camları,"
+  },
+  {
+   "section": "Verse 1",
+   "singer": "tenor-rapper",
+   "start": 57.973,
+   "end": 60.683,
+   "text": "Sıfır Bir'in içinden, duyun bu çığlıkları!"
+  },
+  {
+   "section": "Chorus",
+   "singer": "gospel-singer",
+   "start": 61.364,
+   "end": 69.593,
+   "text": "Çukurova sıcağı, yakar kavurur teniii... (yakar teni, mmm-yeah)"
+  },
+  {
+   "section": "Chorus",
+   "singer": "gospel-singer",
+   "start": 71.341,
+   "end": 78.424,
+   "text": "Sıfır Bir sokakları, yırtıp atar kefeniii... (ooh-woah)"
+  },
+  {
+   "section": "Chorus",
+   "singer": "gospel-singer",
+   "start": 81.471,
+   "end": 86.479,
+   "text": "Yanık mey inledikçe, başımız dik dururuuuz... (dik dururuuuz, yeah)"
+  },
+  {
+   "section": "Chorus",
+   "singer": "gospel-singer",
+   "start": 86.479,
+   "end": 97.619,
+   "text": "Haraminin tahtını, yerden yere vururuuuz... (mmm-hmm, vururuuuz...)"
+  },
+  {
+   "section": "Verse 2",
+   "singer": "baritone-rapper",
+   "start": 111.975,
+   "end": 114.573,
+   "text": "Bak gözüme! Sıcak yakmaz bu yüreği!"
+  },
+  {
+   "section": "Verse 2",
+   "singer": "baritone-rapper",
+   "start": 114.606,
+   "end": 116.952,
+   "text": "Vur masaya! Bükülmez halkın bileği!"
+  },
+  {
+   "section": "Verse 2",
+   "singer": "baritone-rapper",
+   "start": 116.952,
+   "end": 119.728,
+   "text": "Ziyapaşa bulvarında, son model cipler geçer,"
+  },
+  {
+   "section": "Verse 2",
+   "singer": "baritone-rapper",
+   "start": 119.751,
+   "end": 122.179,
+   "text": "Kiremithane genci, dertten zehirler içer!"
+  },
+  {
+   "section": "Verse 2",
+   "singer": "baritone-rapper",
+   "start": 122.303,
+   "end": 125.096,
+   "text": "Pamuk tarlası kurudu, fabrikada terimiz,"
+  },
+  {
+   "section": "Verse 2",
+   "singer": "baritone-rapper",
+   "start": 125.096,
+   "end": 127.566,
+   "text": "Bize kefen biçenlere, dar gelecek yerimiz!"
+  },
+  {
+   "section": "Verse 2",
+   "singer": "baritone-rapper",
+   "start": 127.566,
+   "end": 130.05,
+   "text": "Zurna çalar şahlanır, darbuka güm güm vurur,"
+  },
+  {
+   "section": "Verse 2",
+   "singer": "baritone-rapper",
+   "start": 130.05,
+   "end": 132.325,
+   "text": "Sıfır Bir'in çocuğu, ateş içinde durur!"
+  },
+  {
+   "section": "Verse 2",
+   "singer": "baritone-rapper",
+   "start": 132.325,
+   "end": 135.124,
+   "text": "Taşköprü'nün üstünden, yankılanır bu isyan,"
+  },
+  {
+   "section": "Verse 2",
+   "singer": "baritone-rapper",
+   "start": 135.124,
+   "end": 137.614,
+   "text": "Kravatlı haramiler, edecek bir gün ziyan!"
+  },
+  {
+   "section": "Verse 2",
+   "singer": "baritone-rapper",
+   "start": 137.663,
+   "end": 140.053,
+   "text": "Yaradan yargılar tek, çekil şimdi kenara,"
+  },
+  {
+   "section": "Verse 2",
+   "singer": "baritone-rapper",
+   "start": 140.174,
+   "end": 142.449,
+   "text": "Adana'nın bağrında, kapanmaz derin yara!"
+  },
+  {
+   "section": "Bridge",
+   "singer": "gospel-singer",
+   "start": 151.189,
+   "end": 157.854,
+   "text": "Ooo-woah, dumanlar tüter ovadaaan... (kızgın ovadan, yeah-eh)"
+  },
+  {
+   "section": "Bridge",
+   "singer": "gospel-singer",
+   "start": 158.012,
+   "end": 167.823,
+   "text": "Küllerimizden doğduk biz her ateşli kavgadaaan... (mmm, kavgadaaan!)"
+  },
+  {
+   "section": "Final Chorus",
+   "singer": "gospel-singer",
+   "start": 168.054,
+   "end": 174.518,
+   "text": "Çukurova sıcağı, yakar kavurur teniii... (asla sönmeez, ooh-yeah!)"
+  },
+  {
+   "section": "Final Chorus",
+   "singer": "gospel-singer",
+   "start": 178.064,
+   "end": 185.842,
+   "text": "Sıfır Bir sokakları, yırtıp atar kefeniii... (ah, kefeniiii!)"
+  },
+  {
+   "section": "Final Chorus",
+   "singer": "gospel-singer",
+   "start": 188.2,
+   "end": 194.276,
+   "text": "Yanık mey inledikçe, başımız dik dururuuuz... (tut başını dik, woah-oh!)"
+  },
+  {
+   "section": "Final Chorus",
+   "singer": "gospel-singer",
+   "start": 198.058,
+   "end": 202.756,
+   "text": "Haraminin tahtını, yerden yere vururuuuz..."
+  },
+  {
+   "section": "Outro",
+   "singer": "gospel-singer",
+   "start": 207.316,
+   "end": 214.218,
+   "text": "Ooo-yeah... Sıfır Bir ateşiii... (mmm-hmmm)"
+  },
+  {
+   "section": "Outro",
+   "singer": "gospel-singer",
+   "start": 216.148,
+   "end": 222.551,
+   "text": "Adana geceleriii... sakın düşme yereee..."
+  }
+ ]
+}

@@ -1,0 +1,309 @@
+{
+ "title": "Ayaz ve Neon - Ankara (MnM Delisi × TurkPak × Nakarat Dogg)",
+ "suno_id": "e71f8098-5052-4f32-9ea5-81e863966938",
+ "song_url": "https://suno.com/song/e71f8098-5052-4f32-9ea5-81e863966938",
+ "share_url": "https://suno.com/s/UaVLsuptPNv3kCEc",
+ "duration": 230.8,
+ "bpm": 98,
+ "sections": [
+  {
+   "name": "Intro (instrumental)",
+   "start": 0,
+   "end": 38.2
+  },
+  {
+   "name": "Verse 1",
+   "start": 38.2,
+   "end": 68.2
+  },
+  {
+   "name": "Chorus",
+   "start": 70.3,
+   "end": 98.2
+  },
+  {
+   "name": "Instrumental break",
+   "start": 98.2,
+   "end": 117.4
+  },
+  {
+   "name": "Verse 2",
+   "start": 117.4,
+   "end": 148.0
+  },
+  {
+   "name": "Bridge",
+   "start": 148.2,
+   "end": 167.3
+  },
+  {
+   "name": "Final Chorus",
+   "start": 168.0,
+   "end": 187.4
+  },
+  {
+   "name": "Outro",
+   "start": 187.4,
+   "end": 206.4
+  },
+  {
+   "name": "Instrumental outro",
+   "start": 206.4,
+   "end": 230.8
+  }
+ ],
+ "lines": [
+  {
+   "section": "Verse 1",
+   "singer": "tenor-rapper",
+   "start": 38.214,
+   "end": 40.569,
+   "text": "Sıfırın altı ayaz, keser yüzü jilet dek,"
+  },
+  {
+   "section": "Verse 1",
+   "singer": "tenor-rapper",
+   "start": 40.569,
+   "end": 43.134,
+   "text": "Mamak'tan Çinçin'e bak, kuru soğuk ve ekmek!"
+  },
+  {
+   "section": "Verse 1",
+   "singer": "tenor-rapper",
+   "start": 43.145,
+   "end": 45.533,
+   "text": "Aşağıda pavyonlar, renkli neon ışığı,"
+  },
+  {
+   "section": "Verse 1",
+   "singer": "tenor-rapper",
+   "start": 45.541,
+   "end": 48.174,
+   "text": "Tepede gecekondum, kırık çorba kaşığı!"
+  },
+  {
+   "section": "Verse 1",
+   "singer": "tenor-rapper",
+   "start": 48.264,
+   "end": 50.752,
+   "text": "Gri binalar soğuk, kravatlılar taş duvar,"
+  },
+  {
+   "section": "Verse 1",
+   "singer": "tenor-rapper",
+   "start": 50.79,
+   "end": 53.294,
+   "text": "Garibanın sırtından, dönüyor kirli kumar!"
+  },
+  {
+   "section": "Verse 1",
+   "singer": "tenor-rapper",
+   "start": 53.294,
+   "end": 55.707,
+   "text": "Elektro saz bağırır, şimşek çakar beynimde,"
+  },
+  {
+   "section": "Verse 1",
+   "singer": "tenor-rapper",
+   "start": 55.898,
+   "end": 58.337,
+   "text": "Yirmi yılın öfkesi, saklı yırtık cebimde!"
+  },
+  {
+   "section": "Verse 1",
+   "singer": "tenor-rapper",
+   "start": 58.337,
+   "end": 60.606,
+   "text": "Sobada kömür bitti, duman doldu odaya,"
+  },
+  {
+   "section": "Verse 1",
+   "singer": "tenor-rapper",
+   "start": 60.739,
+   "end": 63.219,
+   "text": "Bizi mahkûm ettiniz, bu karanlık kavgaya!"
+  },
+  {
+   "section": "Verse 1",
+   "singer": "tenor-rapper",
+   "start": 63.245,
+   "end": 65.768,
+   "text": "Kaşık vurur ritmi sert, dilim taramalıdır,"
+  },
+  {
+   "section": "Verse 1",
+   "singer": "tenor-rapper",
+   "start": 65.768,
+   "end": 68.185,
+   "text": "Ankara'nın bebesi, doğuştan yaralıdır!"
+  },
+  {
+   "section": "Chorus",
+   "singer": "gospel-singer",
+   "start": 70.286,
+   "end": 77.102,
+   "text": "Bozkırın ayazında, duman tüter gecedeeen... (gecedeeen, mmm-yeah)"
+  },
+  {
+   "section": "Chorus",
+   "singer": "gospel-singer",
+   "start": 77.941,
+   "end": 85.737,
+   "text": "Ankara sokakları, vazgeçmez bu hecedeeen... (ooh-woah)"
+  },
+  {
+   "section": "Chorus",
+   "singer": "gospel-singer",
+   "start": 85.799,
+   "end": 91.201,
+   "text": "Elektro saz ağlarken, başımız dik dururuuuz... (dik dururuuuz, yeah)"
+  },
+  {
+   "section": "Chorus",
+   "singer": "gospel-singer",
+   "start": 91.201,
+   "end": 98.159,
+   "text": "Bize biçilen kefeni, yırtıp yere vururuuuz... (mmm-hmm, vururuuuz...)"
+  },
+  {
+   "section": "Verse 2",
+   "singer": "baritone-rapper",
+   "start": 117.361,
+   "end": 119.782,
+   "text": "Kalk ayağa! Ayaz kesmez nefesi!"
+  },
+  {
+   "section": "Verse 2",
+   "singer": "baritone-rapper",
+   "start": 119.937,
+   "end": 122.348,
+   "text": "Duyulacak! Ankara'nın gür sesi!"
+  },
+  {
+   "section": "Verse 2",
+   "singer": "baritone-rapper",
+   "start": 122.543,
+   "end": 125.053,
+   "text": "Ulus'tan Bentderesi, pavyon ışığı yanar,"
+  },
+  {
+   "section": "Verse 2",
+   "singer": "baritone-rapper",
+   "start": 125.083,
+   "end": 127.533,
+   "text": "Mamak gecekondusu, analar evlat anar!"
+  },
+  {
+   "section": "Verse 2",
+   "singer": "baritone-rapper",
+   "start": 127.59,
+   "end": 129.98,
+   "text": "Yüksek duvar ardında, koltuk kavgası döner,"
+  },
+  {
+   "section": "Verse 2",
+   "singer": "baritone-rapper",
+   "start": 130.082,
+   "end": 132.414,
+   "text": "Bizim soğuk odada, son kömür koru söner!"
+  },
+  {
+   "section": "Verse 2",
+   "singer": "baritone-rapper",
+   "start": 132.414,
+   "end": 135.075,
+   "text": "Elektro saz vurdukça, titrer asfaltın taşı,"
+  },
+  {
+   "section": "Verse 2",
+   "singer": "baritone-rapper",
+   "start": 135.176,
+   "end": 137.702,
+   "text": "Eğilmedi kimselere, bu bozkırın dik başı!"
+  },
+  {
+   "section": "Verse 2",
+   "singer": "baritone-rapper",
+   "start": 137.873,
+   "end": 140.295,
+   "text": "Nezaret ayazında, bilendik çelik gibi,"
+  },
+  {
+   "section": "Verse 2",
+   "singer": "baritone-rapper",
+   "start": 140.295,
+   "end": 142.92,
+   "text": "Harami saltanatı, boylayacak en dibi!"
+  },
+  {
+   "section": "Verse 2",
+   "singer": "baritone-rapper",
+   "start": 142.92,
+   "end": 145.313,
+   "text": "Yaradan yargılar tek, çekil şimdi kenara,"
+  },
+  {
+   "section": "Verse 2",
+   "singer": "baritone-rapper",
+   "start": 145.376,
+   "end": 148.032,
+   "text": "Bozkırın ortasında, kapanmaz derin yara!"
+  },
+  {
+   "section": "Bridge",
+   "singer": "gospel-singer",
+   "start": 148.186,
+   "end": 157.259,
+   "text": "Ooo-woah, sirenler çalar ayazdaaan... (sert ayazdan, yeah-eh)"
+  },
+  {
+   "section": "Bridge",
+   "singer": "gospel-singer",
+   "start": 157.939,
+   "end": 167.277,
+   "text": "Küllerimizden doğduk biz her kanlı beyazdaaan... (mmm, beyazdaaan!)"
+  },
+  {
+   "section": "Final Chorus",
+   "singer": "gospel-singer",
+   "start": 167.985,
+   "end": 173.225,
+   "text": "Bozkırın ayazında, duman tüter gecedeeen... (asla sönmeez, ooh-yeah!)"
+  },
+  {
+   "section": "Final Chorus",
+   "singer": "gospel-singer",
+   "start": 173.225,
+   "end": 178.484,
+   "text": "Ankara sokakları, vazgeçmez bu hecedeeen... (ah, hecedeeeen!)"
+  },
+  {
+   "section": "Final Chorus",
+   "singer": "gospel-singer",
+   "start": 178.484,
+   "end": 183.806,
+   "text": "Elektro saz ağlarken, başımız dik dururuuuz... (tut başını dik, woah-oh!)"
+  },
+  {
+   "section": "Final Chorus",
+   "singer": "gospel-singer",
+   "start": 183.806,
+   "end": 187.374,
+   "text": "Bize biçilen kefeni, yırtıp yere vururuuuz..."
+  },
+  {
+   "section": "Outro",
+   "singer": "gospel-singer",
+   "start": 187.403,
+   "end": 195.888,
+   "text": "Ooo-yeah... ayaz ve neoooon... (mmm-hmmm)"
+  },
+  {
+   "section": "Outro",
+   "singer": "gospel-singer",
+   "start": 198.928,
+   "end": 206.388,
+   "text": "Ankara geceleriii... sakın düşme yereee..."
+  }
+ ]
+}

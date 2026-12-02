@@ -1,0 +1,314 @@
+{
+ "title": "Kordon'da Barut - İzmir (MnM Delisi × TurkPak × Nakarat Dogg)",
+ "suno_id": "9c23b519-ef35-49c8-a2e8-8ba14d348799",
+ "song_url": "https://suno.com/song/9c23b519-ef35-49c8-a2e8-8ba14d348799",
+ "share_url": "https://suno.com/s/fEPr4jExw58mvQ0P",
+ "duration": 221.6,
+ "bpm": 94,
+ "sections": [
+  {
+   "name": "Intro (instrumental)",
+   "start": 0,
+   "end": 40.9
+  },
+  {
+   "name": "Verse 1",
+   "start": 40.9,
+   "end": 72.1
+  },
+  {
+   "name": "Chorus",
+   "start": 72.5,
+   "end": 97.8
+  },
+  {
+   "name": "Instrumental break",
+   "start": 97.8,
+   "end": 113.5
+  },
+  {
+   "name": "Verse 2",
+   "start": 113.5,
+   "end": 144.9
+  },
+  {
+   "name": "Instrumental groove",
+   "start": 144.9,
+   "end": 152.1
+  },
+  {
+   "name": "Bridge",
+   "start": 152.1,
+   "end": 165.1
+  },
+  {
+   "name": "Final Chorus",
+   "start": 165.4,
+   "end": 185.0
+  },
+  {
+   "name": "Outro",
+   "start": 185.5,
+   "end": 199.4
+  },
+  {
+   "name": "Instrumental outro",
+   "start": 199.4,
+   "end": 221.6
+  }
+ ],
+ "lines": [
+  {
+   "section": "Verse 1",
+   "singer": "tenor-rapper",
+   "start": 40.914,
+   "end": 43.628,
+   "text": "Kordonboyu süslüdür, arkası kırık izbe,"
+  },
+  {
+   "section": "Verse 1",
+   "singer": "tenor-rapper",
+   "start": 43.722,
+   "end": 46.174,
+   "text": "Turiste mavi boncuk, bize kelepçe rütbe!"
+  },
+  {
+   "section": "Verse 1",
+   "singer": "tenor-rapper",
+   "start": 46.214,
+   "end": 48.694,
+   "text": "Basmane otelinde, çürürken onca umut,"
+  },
+  {
+   "section": "Verse 1",
+   "singer": "tenor-rapper",
+   "start": 48.738,
+   "end": 51.294,
+   "text": "İmbat rüzgârı bile, kokuyor artık barut!"
+  },
+  {
+   "section": "Verse 1",
+   "singer": "tenor-rapper",
+   "start": 51.312,
+   "end": 54.072,
+   "text": "Tepecik dar sokaklar, klarnet yanık üfler,"
+  },
+  {
+   "section": "Verse 1",
+   "singer": "tenor-rapper",
+   "start": 54.229,
+   "end": 56.586,
+   "text": "Bize masal okuyan, koltuğunda keyifler!"
+  },
+  {
+   "section": "Verse 1",
+   "singer": "tenor-rapper",
+   "start": 56.586,
+   "end": 58.95,
+   "text": "Cümbüşün teli keskin, dilim ondan ustura,"
+  },
+  {
+   "section": "Verse 1",
+   "singer": "tenor-rapper",
+   "start": 58.95,
+   "end": 61.478,
+   "text": "Eşrefpaşa sokağı, bakmayız hiç kusura!"
+  },
+  {
+   "section": "Verse 1",
+   "singer": "tenor-rapper",
+   "start": 61.571,
+   "end": 64.093,
+   "text": "Cep delik gömlek eski, gözümüzde kara kin,"
+  },
+  {
+   "section": "Verse 1",
+   "singer": "tenor-rapper",
+   "start": 64.162,
+   "end": 66.653,
+   "text": "Bizi yok sayan piçler, şimdi köşeye çekil!"
+  },
+  {
+   "section": "Verse 1",
+   "singer": "tenor-rapper",
+   "start": 66.667,
+   "end": 69.231,
+   "text": "Zeybek gibi ağırız, patlarsak tufan kopar,"
+  },
+  {
+   "section": "Verse 1",
+   "singer": "tenor-rapper",
+   "start": 69.231,
+   "end": 72.103,
+   "text": "Kalemim her satırda, maskenizi parçalar!"
+  },
+  {
+   "section": "Chorus",
+   "singer": "gospel-singer",
+   "start": 72.481,
+   "end": 77.952,
+   "text": "Kordon'un rüzgârında, savrulur bu külleriiiz... (savrulur, mmm-yeah)"
+  },
+  {
+   "section": "Chorus",
+   "singer": "gospel-singer",
+   "start": 77.952,
+   "end": 82.952,
+   "text": "İzmir'in dar sokağı, eğilmez hiç dizleriiiz... (ooh-woah)"
+  },
+  {
+   "section": "Chorus",
+   "singer": "gospel-singer",
+   "start": 82.952,
+   "end": 88.004,
+   "text": "Klarnet yanık üfler, başımız dik çıkarııız... (dik çıkarııız, yeah)"
+  },
+  {
+   "section": "Chorus",
+   "singer": "gospel-singer",
+   "start": 88.004,
+   "end": 97.814,
+   "text": "Zeybek gibi doğrulup, bu düzeni yıkarııız... (mmm-hmm, yıkarııız...)"
+  },
+  {
+   "section": "Verse 2",
+   "singer": "baritone-rapper",
+   "start": 113.484,
+   "end": 115.895,
+   "text": "Bak gözüme! İmbat esmez bu sokağa!"
+  },
+  {
+   "section": "Verse 2",
+   "singer": "baritone-rapper",
+   "start": 116.009,
+   "end": 118.406,
+   "text": "Kalk ayağa! Selam durmam kirli ağa!"
+  },
+  {
+   "section": "Verse 2",
+   "singer": "baritone-rapper",
+   "start": 118.623,
+   "end": 121.229,
+   "text": "Alsancak'ta kadehler, sabaha dek çınlarken,"
+  },
+  {
+   "section": "Verse 2",
+   "singer": "baritone-rapper",
+   "start": 121.245,
+   "end": 123.726,
+   "text": "Kadifekale sırtı, ekmek diye inlerken!"
+  },
+  {
+   "section": "Verse 2",
+   "singer": "baritone-rapper",
+   "start": 123.726,
+   "end": 126.334,
+   "text": "Kemeraltı esnafı, kepengi erken çeker,"
+  },
+  {
+   "section": "Verse 2",
+   "singer": "baritone-rapper",
+   "start": 126.39,
+   "end": 128.894,
+   "text": "Garibanın alnından, damla damla kan döker!"
+  },
+  {
+   "section": "Verse 2",
+   "singer": "baritone-rapper",
+   "start": 128.931,
+   "end": 131.384,
+   "text": "Klarnetin nefesi, ciğerimi dağlıyor,"
+  },
+  {
+   "section": "Verse 2",
+   "singer": "baritone-rapper",
+   "start": 131.406,
+   "end": 134.011,
+   "text": "Basmane otelinde, kaç yetim can ağlıyor!"
+  },
+  {
+   "section": "Verse 2",
+   "singer": "baritone-rapper",
+   "start": 134.011,
+   "end": 136.607,
+   "text": "Zeybek dizini vurdu, sarsıldı koca meydan,"
+  },
+  {
+   "section": "Verse 2",
+   "singer": "baritone-rapper",
+   "start": 136.737,
+   "end": 139.095,
+   "text": "Bize pusu kuranlar, çıkamaz bu kavgadan!"
+  },
+  {
+   "section": "Verse 2",
+   "singer": "baritone-rapper",
+   "start": 139.095,
+   "end": 141.436,
+   "text": "Yaradan yargılar tek, çekil şimdi kenara,"
+  },
+  {
+   "section": "Verse 2",
+   "singer": "baritone-rapper",
+   "start": 141.529,
+   "end": 144.859,
+   "text": "Kordon'un ortasında, kapanmaz derin yara!"
+  },
+  {
+   "section": "Bridge",
+   "singer": "gospel-singer",
+   "start": 152.107,
+   "end": 160.527,
+   "text": "Ooo-woah, imbat eser limandaaan... (boş limandan, yeah-eh)"
+  },
+  {
+   "section": "Bridge",
+   "singer": "gospel-singer",
+   "start": 160.527,
+   "end": 165.117,
+   "text": "Küllerimizden doğduk biz her karanlık dumandaaan... (mmm, dumandaaan!)"
+  },
+  {
+   "section": "Final Chorus",
+   "singer": "gospel-singer",
+   "start": 165.362,
+   "end": 170.829,
+   "text": "Kordon'un rüzgârında, savrulur bu külleriiiz... (asla sönmeez, ooh-yeah!)"
+  },
+  {
+   "section": "Final Chorus",
+   "singer": "gospel-singer",
+   "start": 170.829,
+   "end": 175.811,
+   "text": "İzmir'in dar sokağı, eğilmez hiç dizleriiiz... (ah, dizleriiiiz!)"
+  },
+  {
+   "section": "Final Chorus",
+   "singer": "gospel-singer",
+   "start": 175.918,
+   "end": 180.964,
+   "text": "Klarnet yanık üfler, başımız dik çıkarııız... (tut başını dik, woah-oh!)"
+  },
+  {
+   "section": "Final Chorus",
+   "singer": "gospel-singer",
+   "start": 180.964,
+   "end": 185.0,
+   "text": "Zeybek gibi doğrulup, bu düzeni yıkarııız..."
+  },
+  {
+   "section": "Outro",
+   "singer": "gospel-singer",
+   "start": 185.454,
+   "end": 193.77,
+   "text": "Ooo-yeah... Kordon'da baruuuut... (mmm-hmmm)"
+  },
+  {
+   "section": "Outro",
+   "singer": "gospel-singer",
+   "start": 193.77,
+   "end": 199.414,
+   "text": "İzmir geceleriii... sakın düşme yereee..."
+  }
+ ]
+}
