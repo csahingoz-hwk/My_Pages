@@ -11,6 +11,16 @@ const trio = (lead: string, o: Partial<Cast> = {}): Cast[] => {
 };
 /** One singer, centre stage. */
 const solo = (id: string): Cast[] => [{id, x: 0, enter: 'rise'}];
+/** The 3D trio walking across the frame, lead in front. */
+const walkers = (dir: 1 | -1, o: Partial<Cast> = {}): Cast[] =>
+  [
+    {id: 'bandana', x: -4.2 * dir, z: -0.6},
+    {id: 'fedora', x: -5.6 * dir, z: -1.2},
+    {id: 'beanie', x: -3.0 * dir, z: 0},
+  ].map((c) => ({...c, model: 'walk' as const, turn: 90 * dir, walk: 0.75 * dir, ...o}));
+/** The 3D trio standing in a row, mid-gesture. */
+const crew = (lead: string, o: Partial<Cast> = {}): Cast[] =>
+  trio(lead).map((c) => ({...c, x: (c.x ?? 0) * 0.62, model: 'rap' as const, ...o}));
 
 const L = (a: number, b: number, who: string, text: string, ad?: number): Line => ({t: [a, b], who, text, ad});
 
@@ -86,9 +96,9 @@ export const song: Song = {
     // intro (0 - 38.2)
     {at: 0, snap: false, bg: 'steppe', cam: 'push', grade: 'cold'},
     {at: 7.0, bg: 'skyline', cam: 'pull', grade: 'cold'},
-    {at: 18.44, bg: 'kizilay', cam: 'panR', grade: 'cold'},
+    {at: 18.44, bg: 'kizilay', cast: walkers(1), cam: 'panR', grade: 'cold'},
     {at: 25.6, bg: 'v1_mamak', cam: 'crane', grade: 'cold'},
-    {at: 30.7, bg: 'castle', cast: trio('beanie', {shadow: true}), cam: 'push', grade: 'cold', fx: ['flash']},
+    {at: 30.7, bg: 'castle', cast: crew('beanie'), cam: 'push', grade: 'cold', fx: ['flash']},
     // verse 1: beanie
     {at: 38.38, bg: 'street', cast: solo('beanie'), singer: 'beanie', energy: 0.6},
     {at: 43.15, bg: 'v1_mamak', cam: 'crane'},

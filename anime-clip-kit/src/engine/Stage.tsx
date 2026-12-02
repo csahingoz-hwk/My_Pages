@@ -5,6 +5,7 @@ import {AbsoluteFill, OffthreadVideo, interpolate, random, staticFile, useCurren
 import * as THREE from 'three';
 import {characters} from '../characters';
 import {beatPulse} from './beats';
+import {Figure3D} from './Figure3D';
 import type {CameraMove, Cast, Shot, Song} from './types';
 
 const FOV = 35;
@@ -240,11 +241,22 @@ export const Stage: React.FC<{shot: Shot; song: Song; env: number[]; from: numbe
       <ThreeCanvas flat width={width} height={height} camera={{fov: FOV, position: [0, 0, CAM_Z], near: 0.1, far: 100}} style={{position: 'absolute', inset: 0}}>
         <Rig move={useVideo ? 'static' : (shot.cam ?? 'static')} p={p} punch={useVideo ? 0 : punch} t={t} flat={flat} y0={shot.y ?? 0} />
         {!useVideo && shot.bg ? <Plate src={staticFile(`${song.dir}/bg/${shot.bg}.jpg`)} cover={flat ? 1.11 : 1.3} /> : null}
+        {!useVideo && shot.cast?.some((c) => c.model) ? (
+          <>
+            <hemisphereLight args={['#9fb8d6', '#2a2633', 1.6]} />
+            <directionalLight position={[3, 5, 6]} intensity={2.2} color="#ffd9a8" />
+            <directionalLight position={[-4, 3, -3]} intensity={1.6} color="#6fd6ff" />
+          </>
+        ) : null}
         {!useVideo ? <Fog z={-3} y={-visH(-3) * 0.3} opacity={0.2} t={t} speed={0.11} /> : null}
         {!useVideo
-          ? (shot.cast ?? []).map((c, i) => (
+          ? (shot.cast ?? []).map((c, i) =>
+              c.model ? (
+                <Figure3D key={c.id} c={c} index={i} active={c.id === shot.singer} dim={Boolean(shot.singer) && c.id !== shot.singer} local={local} fps={fps} floorY={-visH(0) / 2 + 0.35} />
+              ) : (
               <Figure key={c.id} c={c} index={i} active={c.id === shot.singer} dim={Boolean(shot.singer) && c.id !== shot.singer} open={c.id === shot.singer && open} pulse={pulse} beat={beat} local={local} fps={fps} />
-            ))
+              ),
+            )
           : null}
         {!useVideo ? <Fog z={2} y={-visH(2) * 0.42} opacity={0.16} t={t + 9} speed={0.17} /> : null}
         <Snow t={t} />

@@ -12,6 +12,12 @@ export type Cast = {
   /** Render as a black silhouette. */
   shadow?: boolean;
   enter?: 'left' | 'right' | 'rise';
+  /** Use the rigged 3D model instead of the 2D cutout: public/characters/<id>/3d/<id>-<model>.glb. Full body, no mouth movement. */
+  model?: 'idle' | 'rap' | 'walk';
+  /** 3D only: turn the body, degrees (0 faces the camera, 90 faces screen right). */
+  turn?: number;
+  /** 3D only: move along x, world units per second (pair with model 'walk' and turn +/-90). */
+  walk?: number;
 };
 
 export type Shot = {
