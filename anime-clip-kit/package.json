@@ -1,0 +1,28 @@
+{
+  "name": "anime-clip-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reusable 2.5D anime music-clip kit: Remotion + three.js, song-driven shot lists, shared character sheets.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts",
+    "draft": "remotion render src/index.ts --scale=0.5 --crf=28",
+    "still": "remotion still src/index.ts",
+    "envelope": "node tools/envelope.mjs"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.8.2",
+    "@remotion/cli": "4.0.548",
+    "@remotion/media-utils": "4.0.548",
+    "@remotion/three": "4.0.548",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "4.0.548",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/three": "^0.187.0",
+    "typescript": "^5.6.0"
+  }
+}
