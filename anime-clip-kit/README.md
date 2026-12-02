@@ -98,6 +98,23 @@ Arguments: page, output, seconds, fps, width, height, model. The camera orbits o
    segments, generate each clip from the singer's `closeup.jpg` plus its segment, save it to
    `public/songs/<id>/clips/` and list the file name in `song.clips`. Unlisted shots fall back to the 2.5D stage.
 
+## AI video shots (Ankara, December 2026)
+
+`ayaz-ve-neon-ankara` uses AI video for every shot with characters in it; the 2.5D stage only plays the story stills.
+
+1. **Start still:** Gemini (Nano Banana 2.1, 2K) composes the plate (`bg/<name>.jpg`) with the character sheets
+   as references. Saved in `public/songs/<id>/stills/`.
+2. **Trio shots:** Higgsfield `minimax_h3` animates a still (start_image), about 2 credits per second, 2560x1440.
+   Compared on the same shot: H3 kept Turkish signs readable; Grok Lite (1 cr/s) and Hailuo 2.3 smeared signs;
+   Wan 3.0 (1.5 cr/s) added street life; Seedance 2.5 (7 cr/s) was no better.
+3. **Singing close-ups:** fal `minimax/h3-max/lip-sync/image-to-video` with `stills/closeup_<id>.jpg` and the
+   segment from `tools/lipsync-audio.mts` (needs `vocals.mp3`: Suno stems, mode `two`). Turn `enable_transcription`
+   off for singing. About $0.05 per second at 768P.
+4. List each file in `song.clips`; shots name it with `video:`.
+
+The 3D models (`characters/<id>/3d/`) can also stand on the stage with `cast: [{id, model: 'walk' | 'rap' | 'idle'}]`
+(`src/engine/Figure3D.tsx`), but next to the painted plates they read as 3D; the AI video route looked better.
+
 ## Shot fields
 
 | Field | Values |
