@@ -43,7 +43,7 @@ Timings come from Suno's word alignment (December 2026). All three songs share t
 | Outro | 3:05.5 | 3:19.4 | fedora |
 | Instrumental outro | 3:19.4 | 3:41.6 | (instrumental) |
 
-## Sıfır Bir Ateşi - Adana (Alt Cover)
+## Sıfır Bir Ateşi - Adana
 
 [Suno](https://suno.com/s/GVxtode53L8yD2Ja) · 235.2 s · 97 BPM · folder `sifir-bir-atesi-adana/`
 
