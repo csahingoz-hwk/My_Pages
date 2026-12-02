@@ -96,9 +96,9 @@ export const song: Song = {
     // intro (0 - 38.2)
     {at: 0, snap: false, bg: 'steppe', cam: 'push', grade: 'cold'},
     {at: 7.0, bg: 'skyline', cam: 'pull', grade: 'cold'},
-    {at: 18.44, bg: 'kizilay', cast: walkers(1), cam: 'panR', grade: 'cold'},
+    {at: 18.44, video: 'kizilay_walk.mp4', bg: 'kizilay', cast: walkers(1), cam: 'panR', grade: 'cold'},
     {at: 25.6, bg: 'v1_mamak', cam: 'crane', grade: 'cold'},
-    {at: 30.7, bg: 'castle', cast: crew('beanie'), cam: 'push', grade: 'cold', fx: ['flash']},
+    {at: 30.7, video: 'castle_trio.mp4', bg: 'castle', cast: crew('beanie'), cam: 'push', grade: 'cold', fx: ['flash']},
     // verse 1: beanie
     {at: 38.38, bg: 'street', cast: solo('beanie'), singer: 'beanie', energy: 0.6},
     {at: 43.15, bg: 'v1_mamak', cam: 'crane'},
@@ -116,7 +116,7 @@ export const song: Song = {
     {at: 91.2, bg: 'ch_shroud', cam: 'pull', fx: ['flash'], energy: 1},
     // instrumental break
     {at: 97.28, bg: 'br_saz', cam: 'push', grade: 'warm'},
-    {at: 107.6, bg: 'br_rooftop', cast: trio('bandana', {shadow: true}), cam: 'crane', grade: 'cold'},
+    {at: 107.6, video: 'rooftop_trio.mp4', bg: 'br_rooftop', cast: trio('bandana', {shadow: true}), cam: 'crane', grade: 'cold'},
     // verse 2: bandana
     {at: 117.36, bg: 'ulus', cast: solo('bandana'), singer: 'bandana', fx: ['flash'], energy: 0.9},
     {at: 122.54, bg: 'v2_pavyon', cam: 'panL'},
@@ -138,10 +138,11 @@ export const song: Song = {
     {at: 181.5, bg: 'castle', cast: solo('fedora'), singer: 'fedora', energy: 1},
     {at: 183.81, bg: 'ch_shroud', cam: 'pull', fx: ['flash'], energy: 1},
     // outro
-    {at: 187.4, bg: 'kizilay', cast: trio('fedora', {shadow: true, scale: 0.8}), cam: 'push', grade: 'cold'},
+    {at: 187.4, video: 'street_walkaway.mp4', bg: 'kizilay', cast: trio('fedora', {shadow: true, scale: 0.8}), cam: 'push', grade: 'cold'},
     {at: 197.36, bg: 'out_neon', cam: 'pull', grade: 'cold'},
-    {at: 207.96, bg: 'skyline', cast: trio('fedora', {shadow: true, scale: 0.7}), cam: 'panR', grade: 'cold'},
+    {at: 207.96, video: 'skyline_sit.mp4', bg: 'skyline', cast: trio('fedora', {shadow: true, scale: 0.7}), cam: 'panR', grade: 'cold'},
     {at: 221.3, bg: 'steppe', cam: 'pull', grade: 'cold'},
   ],
-  clips: [],
+  // AI video shots (MiniMax H3 from composed stills in stills/). Unlisted shots fall back to the stage.
+  clips: ['kizilay_walk.mp4', 'castle_trio.mp4', 'rooftop_trio.mp4', 'street_walkaway.mp4', 'skyline_sit.mp4'],
 };
