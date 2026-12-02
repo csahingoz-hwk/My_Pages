@@ -92,7 +92,7 @@ export const song: Song = {
     {at: 55.5, bg: 'barrel', cast: trio('fedora', {shadow: true}), cam: 'push', grade: 'warm', fx: ['flash']},
     // chorus 1
     {at: 60.7, video: 'fedora_1.mp4', bg: 'bosphorus', singer: 'fedora', fx: ['flash'], energy: 1},
-    {at: 71.0, bg: 'ch_water', cam: 'panR', energy: 1},
+    {at: 71.0, bg: 'ch_water', y: 0.55, cam: 'panR', energy: 1},
     {at: 76.0, bg: 'bosphorus', cam: 'push', energy: 1},
     {at: 80.75, bg: 'ch_heads', cam: 'crane', fx: ['speedlines'], energy: 1},
     {at: 87.65, bg: 'ch_wall', cam: 'pull', fx: ['flash'], energy: 1},
@@ -115,7 +115,7 @@ export const song: Song = {
     // final chorus
     {at: 163.2, video: 'fedora_2.mp4', bg: 'bosphorus', singer: 'fedora', fx: ['flash'], energy: 1},
     {at: 173.4, bg: 'fc_deck', cam: 'panL', energy: 1},
-    {at: 178.5, bg: 'ch_water', cam: 'push', energy: 1},
+    {at: 178.5, bg: 'ch_water', y: 0.55, cam: 'push', energy: 1},
     {at: 183.2, bg: 'fc_crowd', cam: 'crane', fx: ['speedlines'], energy: 1},
     {at: 188.5, bg: 'ch_heads', cam: 'push', energy: 1},
     {at: 193.1, bg: 'fc_break', cam: 'pull', fx: ['flash'], energy: 1},

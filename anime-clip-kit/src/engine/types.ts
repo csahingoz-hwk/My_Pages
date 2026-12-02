@@ -26,6 +26,8 @@ export type Shot = {
   /** Whose mouth flaps and who gets the spotlight. */
   singer?: string;
   cam?: CameraMove;
+  /** Painting-only shots: shift the framing up (+) or down (-), in world units (about -0.6..0.6), e.g. to keep a head in frame. */
+  y?: number;
   grade?: Grade;
   fx?: Fx[];
   /** 0..1 - how hard the camera and lights hit the beat. */

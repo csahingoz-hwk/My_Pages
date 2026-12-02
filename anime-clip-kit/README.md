@@ -56,6 +56,7 @@ Current cast: `beanie`, `fedora`, `bandana` (named after their headwear; give th
 | `cast` | `[{id, x, scale, flip, shadow, enter}]` - `shadow` draws a silhouette, `enter` is `left`/`right`/`rise` |
 | `singer` | whose mouth moves and who gets the glow; the others are dimmed |
 | `cam` | `static` `push` `pull` `panL` `panR` `crane` `orbit` |
+| `y` | painting-only shots: shift the framing up or down (about -0.6..0.6) |
 | `grade` | `cold` `warm` `mono` `dawn` |
 | `fx` | `flash` `lightning` `speedlines` |
 | `energy` | 0..1, how hard the camera hits the beat |

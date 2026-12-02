@@ -36,7 +36,7 @@ export const Lyrics: React.FC<{song: Song}> = ({song}) => {
   const inP = interpolate(t, [line.t[0] - 0.12, line.t[0] + 0.06], [0, 1], clamp);
   const base: React.CSSProperties = {fontFamily: FONT, fontSize: 40, letterSpacing: 1.5, textTransform: 'uppercase', whiteSpace: 'nowrap', textShadow: OUTLINE};
   return (
-    <AbsoluteFill lang="tr" style={{justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 86}}>
+    <AbsoluteFill lang="tr" style={{justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 62}}>
       <div style={{position: 'relative', opacity: inP, transform: `translateY(${(1 - inP) * 14}px) skewX(-6deg)`}}>
         <div style={{...base, color: '#f4f6fa'}}>{line.text}</div>
         <div style={{...base, color: characters[line.who]?.color ?? '#fff', position: 'absolute', left: 0, top: 0, width: `${p * 100}%`, overflow: 'hidden'}}>{line.text}</div>
@@ -105,7 +105,7 @@ export const ShotFx: React.FC<{shot: Shot; song: Song; from: number}> = ({shot, 
 export const Finish: React.FC = () => (
   <AbsoluteFill>
     <AbsoluteFill style={{background: 'radial-gradient(ellipse at center, transparent 55%, rgba(2,4,8,.72) 100%)'}} />
-    <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 52, background: '#020408'}} />
-    <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 52, background: '#020408'}} />
+    <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 26, background: '#020408'}} />
+    <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 26, background: '#020408'}} />
   </AbsoluteFill>
 );
