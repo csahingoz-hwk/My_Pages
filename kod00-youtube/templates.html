@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@700;800&family=Space+Grotesk:wght@500;700&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+@font-face{font-family:'KOD Slashed Zero';src:url(src/JetBrainsMono-ExtraBold.ttf) format('truetype');font-weight:800}
+/* KOD 00 brand, taken from kod-00.lovable.app */
+:root{--ink:#030713;--gold:#E4B750;--gold2:#EFD496;--red:#EE0F1F;--pink:#F52AB6;--cyan:#22d3ee;--paper:#F4F2EA}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:transparent}
+.art{position:relative;overflow:hidden;background:var(--ink);color:var(--paper);font-family:'Space Grotesk',sans-serif}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.shade{position:absolute;inset:0}
+.kod{font-family:Anton,Impact,sans-serif;line-height:.9;background:linear-gradient(180deg,#f3cf78,#d9902c 55%,#f0c66a);-webkit-background-clip:text;color:transparent}
+.plate{display:inline-flex;align-items:center;justify-content:center;border:solid var(--gold);color:var(--gold);font-family:'KOD Slashed Zero','JetBrains Mono',monospace;font-weight:800;line-height:1;font-variant-numeric:slashed-zero;font-feature-settings:'zero' 1}
+.kicker{font-family:'JetBrains Mono',monospace;font-weight:800;letter-spacing:.35em;color:var(--cyan)}
+</style>
+</head>
+<body style="background:transparent">
+<div id="root"></div>
+<script>
+const P = new URLSearchParams(location.search);
+const kind = P.get('kind');
+const root = document.getElementById('root');
+const html = (s) => (root.innerHTML = s);
+
+if (kind === 'banner') {
+  // 2560x1440; everything important inside the 1546x423 centre safe area (TV/desktop/mobile all show it)
+  html(`<div class="art" style="width:2560px;height:1440px">
+    <div class="bg" style="background-image:url(src/hero-CowrEUE0.jpg);background-position:center 30%"></div>
+    <div class="shade" style="background:radial-gradient(ellipse 60% 45% at 50% 50%,rgba(3,7,19,.25),rgba(3,7,19,.88))"></div>
+    <div style="position:absolute;left:507px;top:508px;width:1546px;height:423px;display:flex;align-items:center;justify-content:space-between;padding:0 40px">
+      <div>
+        <div class="kicker" style="font-size:26px;margin-bottom:18px">PLAKA KODU YOK • HARİTADA YOK</div>
+        <div style="display:flex;align-items:center;gap:34px">
+          <span class="kod" style="font-size:230px">KOD</span>
+          <span class="plate" style="font-size:190px;border-width:10px;padding:10px 26px;height:250px">00</span>
+        </div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-family:Anton;font-size:64px;letter-spacing:.04em;color:var(--paper)">ŞEHİR ŞARKILARI</div>
+        <div style="font-size:34px;font-weight:700;color:var(--gold2);margin-top:10px">Henüz Dinlemediğin En İyi Türkçe Rap</div>
+        <div style="margin-top:26px;display:flex;gap:14px;justify-content:flex-end">
+          ${['34','06','35','01'].map(n=>`<span class="plate" style="font-size:40px;border-width:4px;padding:8px 16px">TR ${n}</span>`).join('')}
+        </div>
+      </div>
+    </div>
+  </div>`);
+}
+
+if (kind === 'banner-guide') {
+  html(`<div style="position:relative;width:2560px;height:1440px">
+    <img src="out/banner.png" style="width:100%;height:100%">
+    <div style="position:absolute;left:507px;top:508px;width:1546px;height:423px;outline:6px dashed #0f0"></div>
+    <div style="position:absolute;left:0;top:508px;width:2560px;height:423px;outline:6px dashed #ff0"></div>
+    <div style="position:absolute;left:520px;top:520px;color:#0f0;font:700 34px 'Space Grotesk'">Her cihazda görünen alan (1546×423)</div>
+    <div style="position:absolute;left:20px;top:520px;color:#ff0;font:700 34px 'Space Grotesk'">Masaüstü (2560×423)</div>
+  </div>`);
+}
+
+if (kind === 'avatar') {
+  // 800x800, YouTube crops to a circle
+  html(`<div class="art" style="width:800px;height:800px;display:flex;align-items:center;justify-content:center">
+    <div class="shade" style="background:radial-gradient(circle at 50% 40%,#16203a,#030713 70%)"></div>
+    <div style="position:relative;text-align:center">
+      <div class="kod" style="font-size:150px;letter-spacing:.02em">KOD</div>
+      <span class="plate" style="font-size:250px;border-width:14px;padding:6px 30px;margin-top:6px">00</span>
+    </div>
+  </div>`);
+}
+
+if (kind === 'watermark') {
+  html(`<div style="width:300px;height:300px;display:flex;align-items:center;justify-content:center;background:transparent">
+    <span class="plate" style="font-size:150px;border-width:12px;padding:6px 18px;background:rgba(3,7,19,.85)">00</span>
+  </div>`);
+}
+
+if (kind === 'thumb') {
+  // 1280x720 video thumbnail: city plate number, city, song title, singer close-up
+  const img = P.get('img'), code = P.get('code'), city = P.get('city'), song = P.get('song'), accent = P.get('accent') || '#EE0F1F';
+  html(`<div class="art" style="width:1280px;height:720px">
+    <div class="bg" style="background-image:url(${img});background-position:${P.get('pos') || 'center'}"></div>
+    <div class="shade" style="background:linear-gradient(90deg,rgba(3,7,19,.95) 0%,rgba(3,7,19,.75) 38%,rgba(3,7,19,0) 62%)"></div>
+    <div style="position:absolute;left:56px;top:54px">
+      <span class="plate" style="font-size:44px;border-width:5px;padding:10px 18px;background:rgba(3,7,19,.6)">TR ${code}</span>
+    </div>
+    <div style="position:absolute;left:56px;bottom:64px;width:640px">
+      <div style="font-family:Anton;font-size:150px;line-height:.92;color:var(--paper);text-shadow:0 6px 30px rgba(0,0,0,.6)">${city}</div>
+      <div style="font-family:Anton;font-size:64px;line-height:1.05;color:${accent};margin-top:12px;text-shadow:0 0 30px ${accent}88">'${song}'</div>
+    </div>
+    <div style="position:absolute;right:30px;bottom:26px;display:flex;align-items:center;gap:10px">
+      <span class="kod" style="font-size:44px">KOD</span><span class="plate" style="font-size:34px;border-width:4px;padding:4px 10px">00</span>
+    </div>
+  </div>`);
+}
+
+if (kind === 'playlist') {
+  html(`<div class="art" style="width:1280px;height:720px">
+    <div class="bg" style="background-image:url(src/og-hero.jpg)"></div>
+    <div class="shade" style="background:rgba(3,7,19,.7)"></div>
+    <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px">
+      <div class="kicker" style="font-size:26px">SERİ 01</div>
+      <div style="font-family:Anton;font-size:140px;color:var(--paper)">ŞEHİR ŞARKILARI</div>
+      <div style="display:flex;gap:18px">${['34','06','35','01'].map(n=>`<span class="plate" style="font-size:48px;border-width:5px;padding:8px 18px">TR ${n}</span>`).join('')}</div>
+    </div>
+  </div>`);
+}
+
+document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; })))).then(() => {
+  const bgs = [...document.querySelectorAll('.bg')].map(e => getComputedStyle(e).backgroundImage.match(/url\("?(.*?)"?\)/)?.[1]).filter(Boolean);
+  return Promise.all(bgs.map(u => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = u; })));
+}).then(() => (window.__ready = true));
+</script>
+</body>
+</html>
