@@ -106,7 +106,8 @@ Arguments: page, output, seconds, fps, width, height, model. The camera orbits o
    as references. Saved in `public/songs/<id>/stills/`.
 2. **Trio shots:** Higgsfield `minimax_h3` animates a still (start_image), about 2 credits per second, 2560x1440.
    Compared on the same shot: H3 kept Turkish signs readable; Grok Lite (1 cr/s) and Hailuo 2.3 smeared signs;
-   Wan 3.0 (1.5 cr/s) added street life; Seedance 2.5 (7 cr/s) was no better.
+   Wan 3.0 (1.5 cr/s) added street life; Seedance 2.5 (7 cr/s) was no better; MAGI-2 (2.5 cr/s, 1080p) moved
+   most naturally but invented new signs and misspelled them, so it only suits shots without lettering.
 3. **Singing close-ups:** fal `minimax/h3-max/lip-sync/image-to-video` with `stills/closeup_<id>.jpg` and the
    segment from `tools/lipsync-audio.mts` (needs `vocals.mp3`: Suno stems, mode `two`). Turn `enable_transcription`
    off for singing. About $0.05 per second at 768P.
