@@ -12,6 +12,19 @@ export const song: Song = {
   dir: 'songs/sifir-bir-atesi-adana',
   plate: '01',
   accent: '#EE0F1F',
+  portraits: {
+    v1_asphalt: {x: 1.2, pan: 1},
+    v2_contrast: {pan: 5, dir: 1},
+    v2_factory: {x: 2.5, pan: 2.5},
+    ch_shroud: {x: 1.5, pan: 3.5, dir: 1},
+    bg_smoke: {pan: 4.5, dir: 1},
+    taskopru: {x: 2, pan: 3.5},
+  },
+  shorts: [
+    {name: 'ustat', from: 61.208, to: 78.8, who: 'fedora', ask: true},
+    {name: 'sifir', from: 30.083, to: 45.9, who: 'beanie', ask: true},
+    {name: 'kor', from: 111.85, to: 127.95, who: 'bandana', ask: true},
+  ],
   duration: 235.22,
   fps: 24,
   beatAnchors: [

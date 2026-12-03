@@ -127,7 +127,8 @@ node tools/stills.mjs yedi-tepe-short-1 out/shorts 30 500 1000   # check framing
 ```
 
 What changes in vertical: video shots are cropped to the centre (lipsync close-ups keep the face); painting-only
-shots sweep sideways across the plate (tune with the shot's `portrait: {x, pan, dir}`); the cast is pulled together;
+shots sweep sideways across the plate (tune with the shot's `portrait: {x, pan, dir}`, or once per plate with the
+song's `portraits: {<bg>: {x, pan, dir}}`); the cast is pulled together;
 captions wrap into short rows above the area the Shorts player covers; the header shows `TR <plate>`, city and title.
 
 ## Shot fields

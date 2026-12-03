@@ -33,6 +33,18 @@ export const song: Song = {
   dir: 'songs/ayaz-ve-neon-ankara',
   plate: '06',
   accent: '#22d3ee',
+  portraits: {
+    v1_mamak: {pan: 3},
+    v1_spoon: {x: 1.5, pan: 1},
+    v2_mothers: {x: 1.6, pan: 0.8},
+    v2_wall: {x: 1.5, pan: 1},
+    v1_stove: {x: 1.2, pan: 1.5},
+  },
+  shorts: [
+    {name: 'ustat', from: 69.042, to: 86.0, who: 'fedora', ask: true},
+    {name: 'sifir', from: 38.1, to: 53.6, who: 'beanie', ask: true},
+    {name: 'kor', from: 117.25, to: 132.75, who: 'bandana', ask: true},
+  ],
   duration: 230.83,
   fps: 24,
   // downbeats from the Suno timing map; the tempo drifts slightly between sections

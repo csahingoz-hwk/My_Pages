@@ -85,6 +85,8 @@ export type Song = {
     /** End with the "which city next?" question as well as the full-clip tag. */
     ask?: boolean;
   }[];
+  /** Vertical framing per plate name, for shots that have no `portrait` of their own. */
+  portraits?: Record<string, NonNullable<Shot['portrait']>>;
   /** Signature colour of the city (plate, header), e.g. gold for 34, cyan for 06. */
   accent?: string;
   /** Polished clips that exist in clips/. Shots fall back to the 2.5D stage for anything not listed. */

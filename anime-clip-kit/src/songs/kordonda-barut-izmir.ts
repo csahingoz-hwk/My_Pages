@@ -12,6 +12,20 @@ export const song: Song = {
   dir: 'songs/kordonda-barut-izmir',
   plate: '35',
   accent: '#F52AB6',
+  portraits: {
+    v1_hotel: {x: 0.5, pan: 3},
+    v1_bead: {x: 0.5, pan: 2.5},
+    v1_clarinet: {pan: 3.5},
+    v1_chair: {x: -0.8, pan: 1.5},
+    v2_contrast: {x: 0.3, pan: 4.5, dir: 1},
+    ch_ash: {x: 1, pan: 3.5, dir: 1},
+    bay: {pan: 3},
+  },
+  shorts: [
+    {name: 'ustat', from: 72.4, to: 88.3, who: 'fedora', ask: true},
+    {name: 'sifir', from: 40.8, to: 56.9, who: 'beanie', ask: true},
+    {name: 'kor', from: 113.167, to: 129.25, who: 'bandana', ask: true},
+  ],
   duration: 221.64,
   fps: 24,
   beatAnchors: [

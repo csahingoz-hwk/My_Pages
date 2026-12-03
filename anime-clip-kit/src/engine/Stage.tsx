@@ -232,9 +232,10 @@ export const Stage: React.FC<{shot: Shot; song: Song; env: number[]; from: numbe
   const flat = !useVideo && !shot.cast?.length;
   const portrait = height > width;
   const wide = shot.cam === 'panL' || shot.cam === 'panR' || shot.cam === 'orbit';
+  const pf = shot.portrait ?? (shot.bg ? song.portraits?.[shot.bg] : undefined);
   const sweep: Sweep | null =
     portrait && flat
-      ? {x: shot.portrait?.x ?? 0, pan: shot.portrait?.pan ?? (wide ? Math.min(4.5, (0.85 * dur) / fps) : 1), dir: shot.portrait?.dir ?? (shot.cam === 'panL' ? -1 : 1)}
+      ? {x: pf?.x ?? 0, pan: pf?.pan ?? (wide ? Math.min(4.5, (0.85 * dur) / fps) : 1), dir: pf?.dir ?? (shot.cam === 'panL' ? -1 : 1)}
       : null;
   // vertical video is about a third as wide: pull the cast together so nobody stands outside the frame
   const cast = (shot.cast ?? []).map((c) => (portrait ? {...c, x: (c.x ?? 0) * 0.36, scale: (c.scale ?? 1) * 0.7} : c));

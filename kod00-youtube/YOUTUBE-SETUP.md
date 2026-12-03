@@ -66,6 +66,7 @@ Order: 34 → 06 → 35 → 01 (same as the site).
 
 Same pattern for every video. Category: **Music**. Made for kids: **No**.
 **Altered or synthetic content: Yes** (AI-generated visuals and voices; YouTube requires this disclosure).
+The API can set it too: `status.containsSyntheticMedia: true` in `videos.update` (done for the four clips).
 
 | Plate | Title | Thumbnail |
 |---|---|---|
@@ -136,17 +137,33 @@ Files: `anime-clip-kit/out/shorts/<song>-short-<name>.mp4` (1080×1920). Two kin
 Every short opens on the city's plate number for 0.7 s ("is that my city?"), shows the featured character's name,
 and ends with "▶ Klibin tamamı kanalda" (hooks also ask "Sıradaki şehir hangisi olsun?").
 
-**Release week for one city** (staggered, so the shorts feed the long clip instead of competing with it):
+**Release order** (one upload at a time, at least 48 hours apart, never two on the same day; a city is
+finished before the next one starts). All at **19:00 Turkey time (16:00 London)**.
 
-| Day | What |
-|---|---|
-| Tuesday | Hook: ÜSTAT (the chorus) |
-| Thursday | Long clip |
-| Friday | Hook: SIFIR (verse 1) |
-| Sunday | Hook: KOR (verse 2) |
+| # | Date | Upload | File / video |
+|---|---|---|---|
+| 1 | Fri 4 Dec 2026 | 34 İSTANBUL Short: ÜSTAT (chorus) | `yedi-tepe-short-ustat.mp4` |
+| 2 | Sun 6 Dec | **34 İSTANBUL clip** | https://youtu.be/mhv8ksjtQ4U |
+| 3 | Tue 8 Dec | 34 İSTANBUL Short: SIFIR (verse 1) | `yedi-tepe-short-sifir.mp4` |
+| 4 | Thu 10 Dec | 06 ANKARA Short: ÜSTAT | `ayaz-ve-neon-ankara-short-ustat.mp4` |
+| 5 | Sat 12 Dec | **06 ANKARA clip** | https://youtu.be/A7doeaTNGAM |
+| 6 | Mon 14 Dec | 06 ANKARA Short: SIFIR | `ayaz-ve-neon-ankara-short-sifir.mp4` |
+| 7 | Wed 16 Dec | 35 İZMİR Short: ÜSTAT | `kordonda-barut-izmir-short-ustat.mp4` |
+| 8 | Fri 18 Dec | **35 İZMİR clip** | https://youtu.be/aBF8fRZEZd0 |
+| 9 | Sun 20 Dec | 35 İZMİR Short: SIFIR | `kordonda-barut-izmir-short-sifir.mp4` |
+| 10 | Tue 22 Dec | 01 ADANA Short: ÜSTAT | `sifir-bir-atesi-adana-short-ustat.mp4` |
+| 11 | Thu 24 Dec | **01 ADANA clip** | https://youtu.be/lFjDx-mgtcg |
+| 12 | Sat 26 Dec | 01 ADANA Short: SIFIR | `sifir-bir-atesi-adana-short-sifir.mp4` |
+| 13–16 | Mon 28 Dec, Wed 30 Dec, Fri 1 Jan, Sun 3 Jan | Second wave: KOR (verse 2) of 34, 06, 35, 01 | `<song>-short-kor.mp4` |
 
-On every short: **Related video** → the city's long clip (Details → Related video), category Music,
-"Altered or synthetic content: Yes". Pin a comment: `Sıradaki şehir hangisi olsun? 06 · 35 · 01`.
+**On the Short that comes before its clip** (rows 1, 4, 7, 10):
+- Description line 2: `▶ Klibin tamamı Pazar 19:00'da kanalda` (name the real day), not the link: the clip is still private.
+- Pinned comment: `Tam sürüm 2 gün sonra burada 👇 Sıradaki şehir hangisi olsun?`
+- When the clip is live: put its link in the description and the pinned comment, and set **Related video**
+  (Details → Related video; only public videos can be picked).
+
+**On every later Short:** Related video → the city's clip, description with the link (below).
+Category Music, "Altered or synthetic content: Yes".
 
 ### 34 İSTANBUL
 
@@ -157,7 +174,31 @@ On every short: **Related video** → the city's long clip (Details → Related 
 | `yedi-tepe-short-kor.mp4` | `34 İSTANBUL: Bak gözüme! | KOD 00 — Yedi Tepe` |
 | `yedi-tepe-short-uzun-1/2/3.mp4` | `34 İSTANBUL — Yedi Tepe (1. / 2. / 3. bölüm) | KOD 00` |
 
-Description (change the first line per short; keep the tags):
+### 06 ANKARA
+
+| File | Title |
+|---|---|
+| `ayaz-ve-neon-ankara-short-ustat.mp4` | `06 ANKARA: Bozkırın ayazında | KOD 00 — Ayaz ve Neon` |
+| `ayaz-ve-neon-ankara-short-sifir.mp4` | `06 ANKARA: Sıfırın altı ayaz | KOD 00 — Ayaz ve Neon` |
+| `ayaz-ve-neon-ankara-short-kor.mp4` | `06 ANKARA: Kalk ayağa! | KOD 00 — Ayaz ve Neon` |
+
+### 35 İZMİR
+
+| File | Title |
+|---|---|
+| `kordonda-barut-izmir-short-ustat.mp4` | `35 İZMİR: Kordon'un rüzgârında | KOD 00 — Kordon'da Barut` |
+| `kordonda-barut-izmir-short-sifir.mp4` | `35 İZMİR: İmbat bile barut kokuyor | KOD 00 — Kordon'da Barut` |
+| `kordonda-barut-izmir-short-kor.mp4` | `35 İZMİR: Selam durmam! | KOD 00 — Kordon'da Barut` |
+
+### 01 ADANA
+
+| File | Title |
+|---|---|
+| `sifir-bir-atesi-adana-short-ustat.mp4` | `01 ADANA: Çukurova sıcağı | KOD 00 — Sıfır Bir Ateşi` |
+| `sifir-bir-atesi-adana-short-sifir.mp4` | `01 ADANA: Kırk beş derece, asfalt erir | KOD 00 — Sıfır Bir Ateşi` |
+| `sifir-bir-atesi-adana-short-kor.mp4` | `01 ADANA: Vur masaya! | KOD 00 — Sıfır Bir Ateşi` |
+
+**Description** (same shape for every Short; swap plate, city, song, link and the last tag):
 
 ```
 TR34 İSTANBUL — 'Yedi Tepe' • SIFIR · KOR · ÜSTAT
@@ -166,6 +207,13 @@ Sıradaki şehir hangisi olsun?
 
 #kod00 #türkçerap #anime #shorts #istanbul
 ```
+
+| City | Line 1 | Clip link | Last tag |
+|---|---|---|---|
+| 34 | `TR34 İSTANBUL — 'Yedi Tepe' • SIFIR · KOR · ÜSTAT` | https://youtu.be/mhv8ksjtQ4U | `#istanbul` |
+| 06 | `TR06 ANKARA — 'Ayaz ve Neon' • SIFIR · KOR · ÜSTAT` | https://youtu.be/A7doeaTNGAM | `#ankara` |
+| 35 | `TR35 İZMİR — 'Kordon'da Barut' • SIFIR · KOR · ÜSTAT` | https://youtu.be/aBF8fRZEZd0 | `#izmir` |
+| 01 | `TR01 ADANA — 'Sıfır Bir Ateşi' • SIFIR · KOR · ÜSTAT` | https://youtu.be/lFjDx-mgtcg | `#adana` |
 
 ### City colours (thumbnails, plates, headers)
 
