@@ -66,7 +66,8 @@ Order: 34 → 06 → 35 → 01 (same as the site).
 
 Same pattern for every video. Category: **Music**. Made for kids: **No**.
 **Altered or synthetic content: Yes** (AI-generated visuals and voices; YouTube requires this disclosure).
-The API can set it too: `status.containsSyntheticMedia: true` in `videos.update` (done for the four clips).
+The API accepts `status.containsSyntheticMedia: true` in `videos.update` and echoes it back, but `videos.list` does not
+return it afterwards, so it cannot be confirmed from here: check one video in Studio (Details → Show more → Altered content).
 
 | Plate | Title | Thumbnail |
 |---|---|---|
@@ -229,23 +230,37 @@ are only file names inside the kit. Emre is a separate character and not part of
 
 ---
 
-## Google token (YouTube + Drive)
+## Google tokens (YouTube and Drive)
 
-Claude changes the channel and uploads to Drive through Google's APIs with an OAuth **access token** from the
-channel owner's own Google Cloud project. The token is saved as a network secret for `www.googleapis.com` on the
-cloud environment; the session's proxy adds it to each request, so no script here holds or sends a key.
+Claude changes the channel and uploads to Drive through Google's APIs with OAuth **access tokens** from the channel
+owner's own Google Cloud project. Each is saved as a network secret on the cloud environment; the session's proxy adds
+it to requests to that host, so no script here holds or sends a key. Google did not grant YouTube and Drive in one
+token here, so there are two, on two hosts, and neither replaces the other:
+
+| Token | Saved for host | Scopes | Call |
+|---|---|---|---|
+| YouTube | `youtube.googleapis.com` | `https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/youtube.force-ssl` (choose the KOD 00 channel on the consent screen) | `https://youtube.googleapis.com/youtube/v3/...` |
+| Drive | `www.googleapis.com` | `https://www.googleapis.com/auth/drive.file` | `https://www.googleapis.com/drive/v3/...` |
 
 | | |
 |---|---|
-| Lifetime | 1 hour. A 401 `invalid_token` means it has expired or the wrong value was saved. |
-| Scopes | `https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/youtube.force-ssl https://www.googleapis.com/auth/drive.file` |
-| Value to save | The **Access token** (starts with `ya29.`), without the word "Bearer". Not the authorization code (`4/0…`) and not the refresh token (`1//…`). |
+| Lifetime | 1 hour each. A 401 `invalid_token` means it has expired or the wrong value was saved; a 403 "insufficient scopes" means the token was made without that scope. |
+| Value to save | The **Access token** (starts with `ya29.`), without quotes and without the word "Bearer". Not the authorization code (`4/0…`) and not the refresh token (`1//…`). |
 
-**New token:** OAuth 2.0 Playground → gear → tick *Use your own OAuth credentials* → Step 1: paste the scopes line
-into *Input your own scopes* → *Authorize APIs* → Step 2: *Exchange authorization code for tokens* → copy the access
+**New token:** OAuth 2.0 Playground → gear → tick *Use your own OAuth credentials* → Step 1: paste the scopes into
+*Input your own scopes* → *Authorize APIs* → Step 2: *Exchange authorization code for tokens* → copy the access
 token into the secure form Claude opens (or the environment's settings → Network secrets). Later: *Refresh access
 token* in Step 2 and save the new value. Scopes are granted on the consent screen when the token is made: adding a
 scope to the project does not change a token that already exists.
+
+**Shorts metadata:** upload the Shorts in Studio as Private with their file names unchanged, then
+
+```bash
+python3 kod00-youtube/shorts-meta.py --apply
+```
+
+sets title, description, tags, language and category from the tables above (without `--apply` it only lists them).
+The chorus Short (`ustat`) says "Klibin tamamı 2 gün sonra kanalda" instead of the link, because it goes out before its clip.
 
 **Drive upload** (files over the Drive connector's limit of about 7.5 MB per call):
 
@@ -262,7 +277,7 @@ With `drive.file` the app only sees folders it created itself: a folder made in 
 answers 404. Then create one with `kod00-youtube/drive-upload.sh --mkdir <name>` and upload into that; the files go
 to the Drive of the Google account that made the token.
 
-When the work is done: remove the app at myaccount.google.com/permissions and delete the network secret.
+When the work is done: remove the app at myaccount.google.com/permissions and delete both network secrets.
 
 ---
 
