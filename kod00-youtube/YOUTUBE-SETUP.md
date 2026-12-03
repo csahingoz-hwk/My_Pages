@@ -127,7 +127,8 @@ Nakarat & köprü: ÜSTAT
 
 ## Shorts
 
-Files: `anime-clip-kit/out/shorts/<song>-short-<name>.mp4` (1080×1920). Two kinds per city:
+Files: `kod00-youtube/shorts/<song>-short-<name>.mp4` holds the 12 hooks (1080×1920); the renderer writes to
+`anime-clip-kit/out/shorts/` (not in git; the long cuts are only there). Two kinds per city:
 
 | Kind | Length | What | Use |
 |---|---|---|---|
