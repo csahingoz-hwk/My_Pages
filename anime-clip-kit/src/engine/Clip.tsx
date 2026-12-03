@@ -11,7 +11,7 @@ export const resolveShots = (song: Song, fps: number, total: number) => {
   return song.shots.map((shot, i) => ({shot, from: starts[i], dur: (starts[i + 1] ?? total) - starts[i]}));
 };
 
-export const Clip: React.FC<{song: Song; env: number[]; total?: number; bare?: boolean}> = ({song, env, total, bare}) => {
+export const Clip: React.FC<{song: Song; env: number[]; total?: number; bare?: boolean; lyrics?: boolean}> = ({song, env, total, bare, lyrics}) => {
   useDisplayFont();
   const frame = useCurrentFrame();
   const {fps, durationInFrames: own} = useVideoConfig();
@@ -30,7 +30,7 @@ export const Clip: React.FC<{song: Song; env: number[]; total?: number; bare?: b
           </Sequence>
         ))}
         <Finish />
-        <Lyrics song={song} />
+        {lyrics === false ? null : <Lyrics song={song} />}
         <Titles song={song} total={total} />
       </AbsoluteFill>
     </AbsoluteFill>

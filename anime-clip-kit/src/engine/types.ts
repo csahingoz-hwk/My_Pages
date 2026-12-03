@@ -74,8 +74,19 @@ export type Song = {
   shots: Shot[];
   /** Licence-plate code of the city (e.g. '34'), shown in the header of vertical shorts. */
   plate?: string;
-  /** Vertical shorts cut from this clip: [from, to] in seconds, on shot boundaries (see tools/shots.mts). */
-  shorts?: {from: number; to: number}[];
+  /** Vertical shorts cut from this clip: from/to in seconds; start on a shot boundary (see tools/shots.mts), end just after a line. */
+  shorts?: {
+    /** Composition and file name: <songId>-short-<name>. */
+    name: string;
+    from: number;
+    to: number;
+    /** Character id featured in this short: their stage name is shown under the header. */
+    who?: string;
+    /** End with the "which city next?" question as well as the full-clip tag. */
+    ask?: boolean;
+  }[];
+  /** Signature colour of the city (plate, header), e.g. gold for 34, cyan for 06. */
+  accent?: string;
   /** Polished clips that exist in clips/. Shots fall back to the 2.5D stage for anything not listed. */
   clips: string[];
 };

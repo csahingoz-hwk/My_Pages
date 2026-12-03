@@ -21,9 +21,9 @@ const jobs = [
   ['avatar', 800, 800, 'out/profile.png'],
   ['watermark', 300, 300, 'out/watermark.png', true],
   ['playlist', 1280, 720, 'out/playlist-sehir-sarkilari.png'],
-  ['thumb&img=src/cover-istanbul-CcRwfSfo.jpg&code=34&city=İSTANBUL&song=Yedi Tepe&accent=%23F52AB6&pos=70%25 center', 1280, 720, 'out/thumb-34-istanbul.png'],
+  ['thumb&img=src/cover-istanbul-CcRwfSfo.jpg&code=34&city=İSTANBUL&song=Yedi Tepe&accent=%23E4B750&pos=70%25 center', 1280, 720, 'out/thumb-34-istanbul.png'],
   ['thumb&img=src/stills/ankara.jpg&code=06&city=ANKARA&song=Ayaz ve Neon&accent=%2322d3ee&pos=80%25 center', 1280, 720, 'out/thumb-06-ankara.png'],
-  ['thumb&img=src/stills/izmir.jpg&code=35&city=İZMİR&song=Kordon\'da Barut&accent=%23E4B750&pos=80%25 center', 1280, 720, 'out/thumb-35-izmir.png'],
+  ['thumb&img=src/stills/izmir.jpg&code=35&city=İZMİR&song=Kordon\'da Barut&accent=%23F52AB6&pos=80%25 center', 1280, 720, 'out/thumb-35-izmir.png'],
   ['thumb&img=src/stills/adana.jpg&code=01&city=ADANA&song=Sıfır Bir Ateşi&accent=%23EE0F1F&pos=80%25 center', 1280, 720, 'out/thumb-01-adana.png'],
 ];
 

@@ -11,6 +11,7 @@ export const song: Song = {
   subtitle: 'Adana',
   dir: 'songs/sifir-bir-atesi-adana',
   plate: '01',
+  accent: '#EE0F1F',
   duration: 235.22,
   fps: 24,
   beatAnchors: [

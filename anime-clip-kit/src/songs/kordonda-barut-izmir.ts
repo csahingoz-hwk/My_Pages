@@ -11,6 +11,7 @@ export const song: Song = {
   subtitle: 'İzmir',
   dir: 'songs/kordonda-barut-izmir',
   plate: '35',
+  accent: '#F52AB6',
   duration: 221.64,
   fps: 24,
   beatAnchors: [

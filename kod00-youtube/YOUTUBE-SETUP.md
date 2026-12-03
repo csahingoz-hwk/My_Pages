@@ -126,37 +126,57 @@ Nakarat & köprü: ÜSTAT
 
 ## Shorts
 
-Each city gets three vertical shorts (1080×1920, 61–74 s) cut from its clip: `anime-clip-kit/out/shorts/<song>-short-<n>.mp4`.
-Vertical videos up to 3 minutes are published as Shorts automatically. Upload them in Studio like any video.
+Files: `anime-clip-kit/out/shorts/<song>-short-<name>.mp4` (1080×1920). Two kinds per city:
+
+| Kind | Length | What | Use |
+|---|---|---|---|
+| Hook, one per voice: `sifir`, `kor`, `ustat` | 15–20 s | Opens on the giant plate number, then the singer's close-up; big captions; loops back to the plate | Main Shorts, built to be rewatched |
+| Long cut: `uzun-1/2/3` | 61–74 s | Verse + chorus | Later weeks, or for viewers who want more |
+
+Every short opens on the city's plate number for 0.7 s ("is that my city?"), shows the featured character's name,
+and ends with "▶ Klibin tamamı kanalda" (hooks also ask "Sıradaki şehir hangisi olsun?").
 
 **Release week for one city** (staggered, so the shorts feed the long clip instead of competing with it):
 
 | Day | What |
 |---|---|
-| Tuesday | Short 1 (verse 1 + chorus) |
+| Tuesday | Hook: ÜSTAT (the chorus) |
 | Thursday | Long clip |
-| Friday | Short 2 (verse 2 + bridge) |
-| Sunday | Short 3 (final chorus + outro) |
+| Friday | Hook: SIFIR (verse 1) |
+| Sunday | Hook: KOR (verse 2) |
 
 On every short: **Related video** → the city's long clip (Details → Related video), category Music,
-"Altered or synthetic content: Yes".
+"Altered or synthetic content: Yes". Pin a comment: `Sıradaki şehir hangisi olsun? 06 · 35 · 01`.
 
 ### 34 İSTANBUL
 
 | File | Title |
 |---|---|
-| `yedi-tepe-short-1.mp4` | `Gece üç Tarlabaşı, ıslak yine kaldırım | KOD 00 — Yedi Tepe (34 İSTANBUL)` |
-| `yedi-tepe-short-2.mp4` | `Bak gözüme! Sis dağılır, gerçek kalır | KOD 00 — Yedi Tepe (34 İSTANBUL)` |
-| `yedi-tepe-short-3.mp4` | `Üç gölge, yedi tepe, uyumaz bu sokaklar | KOD 00 — Yedi Tepe (34 İSTANBUL)` |
+| `yedi-tepe-short-ustat.mp4` | `34 İSTANBUL: Üç gölge, yedi tepe | KOD 00 — Yedi Tepe` |
+| `yedi-tepe-short-sifir.mp4` | `34 İSTANBUL: Gece üç Tarlabaşı | KOD 00 — Yedi Tepe` |
+| `yedi-tepe-short-kor.mp4` | `34 İSTANBUL: Bak gözüme! | KOD 00 — Yedi Tepe` |
+| `yedi-tepe-short-uzun-1/2/3.mp4` | `34 İSTANBUL — Yedi Tepe (1. / 2. / 3. bölüm) | KOD 00` |
 
-Description for all three:
+Description (change the first line per short; keep the tags):
 
 ```
-TR34 İSTANBUL — 'Yedi Tepe' • Şehir Şarkıları
+TR34 İSTANBUL — 'Yedi Tepe' • SIFIR · KOR · ÜSTAT
 ▶ Klibin tamamı: https://youtu.be/mhv8ksjtQ4U
+Sıradaki şehir hangisi olsun?
 
-#KOD00 #TürkçeRap #ŞehirŞarkıları #İstanbul #Shorts
+#kod00 #türkçerap #anime #shorts #istanbul
 ```
+
+### City colours (thumbnails, plates, headers)
+
+| 34 İstanbul | 06 Ankara | 35 İzmir | 01 Adana |
+|---|---|---|---|
+| gold `#E4B750` | cyan `#22d3ee` | magenta `#F52AB6` | red `#EE0F1F` |
+
+### Names
+
+Public names are **SIFIR, KOR, ÜSTAT** everywhere (site, channel, videos, shorts). `beanie`, `bandana`, `fedora`
+are only file names inside the kit. Emre is a separate character and not part of the crew.
 
 ---
 

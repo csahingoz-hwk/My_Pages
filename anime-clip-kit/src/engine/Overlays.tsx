@@ -17,11 +17,13 @@ let fontReady: Promise<unknown> | null = null;
 export const useDisplayFont = () => {
   const [handle] = useState(() => delayRender('display font'));
   useEffect(() => {
-    fontReady ??= Promise.all(
-      Object.entries(RANGES).map(([k, unicodeRange]) =>
+    fontReady ??= Promise.all([
+      ...Object.entries(RANGES).map(([k, unicodeRange]) =>
         new FontFace('Anton', `url(${staticFile(`fonts/anton-${k}.woff2`)})`, {unicodeRange}).load().then((f) => document.fonts.add(f)),
       ),
-    );
+      // plate numbers (the brand's slashed zero)
+      new FontFace('KOD Mono', `url(${staticFile('fonts/kod-mono-800.ttf')})`, {weight: '800'}).load().then((f) => document.fonts.add(f)),
+    ]);
     fontReady.then(() => continueRender(handle));
   }, [handle]);
 };
@@ -65,10 +67,10 @@ const rows = (text: string, max: number) => {
 
 /** Vertical (9:16) caption: the same karaoke fill, stacked in short rows above the area the Shorts player covers. */
 const LyricsTall: React.FC<{line: Song['lines'][number]; p: number; inP: number; width: number; height: number}> = ({line, p, inP, width, height}) => {
-  const list = rows(line.text, 20);
+  const list = rows(line.text, 16);
   const longest = Math.max(...list.map((r) => r.length));
   const box = width * 0.76;
-  const fontSize = Math.min(width * 0.082, box / (longest * 0.47));
+  const fontSize = Math.min(width * 0.1, box / (longest * 0.47));
   const base: React.CSSProperties = {fontFamily: FONT, fontSize, lineHeight: 1.18, letterSpacing: 1.5, textTransform: 'uppercase', whiteSpace: 'nowrap', textShadow: OUTLINE};
   const total = list.reduce((a, r) => a + r.length, 0);
   let before = 0;

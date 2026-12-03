@@ -13,19 +13,19 @@ export const STYLE_LOCK =
 
 export const characters: Record<string, Character> = {
   beanie: {
-    name: 'Beanie',
+    name: 'SIFIR',
     color: '#6fd6ff',
     height: 1,
     lock: 'A lean young man in his mid-20s, pale skin, narrow sharp face, intense blue-grey eyes, furrowed dark brows, clean-shaven; black ribbed knit beanie pulled low; oversized charcoal-grey pullover hoodie with white drawstrings; black fingerless gloves; black baggy jeans; white sneakers.',
   },
   fedora: {
-    name: 'Fedora',
+    name: 'ÜSTAT',
     color: '#ffb84a',
     height: 1.07,
     lock: 'A very tall, lanky Black man in his 40s, long narrow face, thin moustache and goatee, calm half-smile; dark charcoal wide-brim fedora hat; round amber-tinted sunglasses; ankle-length olive-brown trench coat worn open over a dark green turtleneck; dark trousers, black leather shoes; he carries a vintage chrome ribbon microphone.',
   },
   bandana: {
-    name: 'Bandana',
+    name: 'KOR',
     color: '#ff5f78',
     height: 1.02,
     lock: 'An athletic broad-shouldered man in his late 20s, warm olive-tan skin, strong jaw, thin moustache and light chin stubble, dark intense eyes, thick brows; dark burgundy paisley bandana tied around his head with the knot at the front; black leather bomber jacket worn open over a white ribbed tank top; silver chain necklace; dark cargo trousers, black boots.',

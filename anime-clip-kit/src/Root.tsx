@@ -11,10 +11,10 @@ export const Root: React.FC = () => (
     ))}
     {/* vertical shorts: <songId>-short-<n>, cut from the same shot list (song.shorts) */}
     {songs.flatMap(({song, env}) =>
-      (song.shorts ?? []).map((s, i) => {
+      (song.shorts ?? []).map((s) => {
         const from = Math.round(s.from * song.fps);
-        const id = `${song.id}-short-${i + 1}`;
-        return <Composition key={id} id={id} component={Short} defaultProps={{song, env, from, total: Math.ceil(song.duration * song.fps)}} fps={song.fps} width={1080} height={1920} durationInFrames={Math.round(s.to * song.fps) - from} />;
+        const id = `${song.id}-short-${s.name}`;
+        return <Composition key={id} id={id} component={Short} defaultProps={{song, env, from, total: Math.ceil(song.duration * song.fps), who: s.who, ask: s.ask}} fps={song.fps} width={1080} height={1920} durationInFrames={Math.round(s.to * song.fps) - from} />;
       }),
     )}
   </>

@@ -1,6 +1,6 @@
-// Renders the vertical shorts listed in a song file (song.shorts) to out/shorts/<songId>-short-<n>.mp4 (1080x1920),
+// Renders the vertical shorts listed in a song file (song.shorts) to out/shorts/<songId>-short-<name>.mp4 (1080x1920),
 // then fades the audio in and out so the excerpt does not start or stop with a click.
-// usage: npx tsx tools/render-shorts.mts <songId> [n ...]     (no n = all of them)
+// usage: npx tsx tools/render-shorts.mts <songId> [name ...]     (no name = all of them)
 import {spawnSync} from 'node:child_process';
 import fs from 'node:fs';
 import {songs} from '../src/songs';
@@ -17,15 +17,15 @@ const run = (cmd: string, args: string[]) => {
   if (r.status !== 0) throw new Error(`${cmd} ${args.slice(0, 4).join(' ')} failed`);
 };
 
-shorts.forEach((s, i) => {
-  const n = i + 1;
-  if (only.length && !only.includes(String(n))) return;
-  const raw = `out/shorts/${id}-short-${n}.raw.mp4`;
-  const out = `out/shorts/${id}-short-${n}.mp4`;
+for (const s of shorts) {
+  if (only.length && !only.includes(s.name)) continue;
+  const raw = `out/shorts/${id}-short-${s.name}.raw.mp4`;
+  const out = `out/shorts/${id}-short-${s.name}.mp4`;
   const secs = s.to - s.from;
-  console.log(`short ${n}: ${s.from}s - ${s.to}s (${secs.toFixed(1)}s)`);
-  run('npx', ['remotion', 'render', 'src/index.ts', `${id}-short-${n}`, raw, '--log=error']);
-  run('ffmpeg', ['-v', 'error', '-y', '-i', raw, '-c:v', 'copy', '-af', `afade=t=in:d=0.06,afade=t=out:st=${(secs - 0.6).toFixed(2)}:d=0.6`, '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out]);
+  console.log(`short ${s.name}: ${s.from}s - ${s.to}s (${secs.toFixed(1)}s)`);
+  run('npx', ['remotion', 'render', 'src/index.ts', `${id}-short-${s.name}`, raw, '--log=error']);
+  // the picture loops back to its first frame, so the sound only needs a short fade at each end
+  run('ffmpeg', ['-v', 'error', '-y', '-i', raw, '-c:v', 'copy', '-af', `afade=t=in:d=0.04,afade=t=out:st=${(secs - 0.25).toFixed(2)}:d=0.25`, '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out]);
   fs.unlinkSync(raw);
   console.log('wrote', out);
-});
+}

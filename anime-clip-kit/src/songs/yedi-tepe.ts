@@ -18,11 +18,16 @@ export const song: Song = {
   subtitle: 'İstanbul',
   dir: 'songs/yedi-tepe',
   plate: '34',
-  // verse 1 + chorus | verse 2 + bridge + first hook | final chorus + outro (each over a minute)
+  accent: '#E4B750',
   shorts: [
-    {from: 19.875, to: 93.25},
-    {from: 112.0, to: 173.167},
-    {from: 163.167, to: 225.417},
+    // hooks, one per voice (15-20 s): start on the singer's close-up, end just after a line
+    {name: 'sifir', from: 19.875, to: 35.25, who: 'beanie', ask: true},
+    {name: 'kor', from: 112.0, to: 128.2, who: 'bandana', ask: true},
+    {name: 'ustat', from: 60.708, to: 80.75, who: 'fedora', ask: true},
+    // longer cuts (over a minute): verse 1 + chorus | verse 2 + bridge + first hook | final chorus + outro
+    {name: 'uzun-1', from: 19.875, to: 93.25},
+    {name: 'uzun-2', from: 112.0, to: 173.167},
+    {name: 'uzun-3', from: 163.167, to: 225.417},
   ],
   duration: 236.42,
   fps: 24,
