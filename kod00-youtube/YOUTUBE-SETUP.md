@@ -229,5 +229,42 @@ are only file names inside the kit. Emre is a separate character and not part of
 
 ---
 
+## Google token (YouTube + Drive)
+
+Claude changes the channel and uploads to Drive through Google's APIs with an OAuth **access token** from the
+channel owner's own Google Cloud project. The token is saved as a network secret for `www.googleapis.com` on the
+cloud environment; the session's proxy adds it to each request, so no script here holds or sends a key.
+
+| | |
+|---|---|
+| Lifetime | 1 hour. A 401 `invalid_token` means it has expired or the wrong value was saved. |
+| Scopes | `https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/youtube.force-ssl https://www.googleapis.com/auth/drive.file` |
+| Value to save | The **Access token** (starts with `ya29.`), without the word "Bearer". Not the authorization code (`4/0…`) and not the refresh token (`1//…`). |
+
+**New token:** OAuth 2.0 Playground → gear → tick *Use your own OAuth credentials* → Step 1: paste the scopes line
+into *Input your own scopes* → *Authorize APIs* → Step 2: *Exchange authorization code for tokens* → copy the access
+token into the secure form Claude opens (or the environment's settings → Network secrets). Later: *Refresh access
+token* in Step 2 and save the new value. Scopes are granted on the consent screen when the token is made: adding a
+scope to the project does not change a token that already exists.
+
+**Drive upload** (files over the Drive connector's limit of about 7.5 MB per call):
+
+```bash
+kod00-youtube/drive-upload.sh --check <folderId>
+```
+
+```bash
+kod00-youtube/drive-upload.sh <folderId> kod00-youtube/shorts/*.mp4
+```
+
+It uploads in 16 MB chunks, carries on after a dropped connection and skips files already in the folder.
+With `drive.file` the app only sees folders it created itself: a folder made in the Drive website or by another app
+answers 404. Then create one with `kod00-youtube/drive-upload.sh --mkdir <name>` and upload into that; the files go
+to the Drive of the Google account that made the token.
+
+When the work is done: remove the app at myaccount.google.com/permissions and delete the network secret.
+
+---
+
 ## Never use
 The Suno voice names, or any real artist's name, in titles, descriptions, tags or on screen.
