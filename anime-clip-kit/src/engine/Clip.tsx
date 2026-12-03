@@ -11,12 +11,14 @@ export const resolveShots = (song: Song, fps: number, total: number) => {
   return song.shots.map((shot, i) => ({shot, from: starts[i], dur: (starts[i + 1] ?? total) - starts[i]}));
 };
 
-export const Clip: React.FC<{song: Song; env: number[]}> = ({song, env}) => {
+export const Clip: React.FC<{song: Song; env: number[]; total?: number; bare?: boolean}> = ({song, env, total, bare}) => {
   useDisplayFont();
   const frame = useCurrentFrame();
-  const {fps, durationInFrames} = useVideoConfig();
+  const {fps, durationInFrames: own} = useVideoConfig();
+  // inside a short the composition is only an excerpt: `total` is the whole song in frames
+  const durationInFrames = total ?? own;
   const shots = useMemo(() => resolveShots(song, fps, durationInFrames), [song, fps, durationInFrames]);
-  const fade = Math.min(interpolate(frame, [0, fps], [0, 1], {extrapolateRight: 'clamp'}), interpolate(frame, [durationInFrames - fps * 2, durationInFrames - 1], [1, 0], {extrapolateLeft: 'clamp'}));
+  const fade = bare ? 1 : Math.min(interpolate(frame, [0, fps], [0, 1], {extrapolateRight: 'clamp'}), interpolate(frame, [durationInFrames - fps * 2, durationInFrames - 1], [1, 0], {extrapolateLeft: 'clamp'}));
   return (
     <AbsoluteFill style={{backgroundColor: '#020408'}}>
       <Audio src={staticFile(`${song.dir}/song.mp3`)} />
@@ -29,7 +31,7 @@ export const Clip: React.FC<{song: Song; env: number[]}> = ({song, env}) => {
         ))}
         <Finish />
         <Lyrics song={song} />
-        <Titles song={song} />
+        <Titles song={song} total={total} />
       </AbsoluteFill>
     </AbsoluteFill>
   );

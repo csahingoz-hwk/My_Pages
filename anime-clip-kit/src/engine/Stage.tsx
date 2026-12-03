@@ -31,7 +31,8 @@ const canvasTex = (draw: (g: CanvasRenderingContext2D, s: number) => void) => {
  * Moves the camera through the shot. Runs in the render phase so the frame is never one step behind.
  * Shots with a cast orbit around it for parallax; plate-only shots (`flat`) get a classic slide-and-zoom across the painting.
  */
-const Rig: React.FC<{move: CameraMove; p: number; punch: number; t: number; flat: boolean; y0: number}> = ({move, p, punch, t, flat, y0}) => {
+type Sweep = {x: number; pan: number; dir: number};
+const Rig: React.FC<{move: CameraMove; p: number; punch: number; t: number; flat: boolean; y0: number; sweep?: Sweep | null}> = ({move, p, punch, t, flat, y0, sweep}) => {
   const camera = useThree((s) => s.camera);
   const side = move === 'panR' ? 1 : -1;
   let x = 0;
@@ -72,6 +73,11 @@ const Rig: React.FC<{move: CameraMove; p: number; punch: number; t: number; flat
       x = (p * 2 - 1) * 1.5;
       z = CAM_Z - 0.6;
     }
+  }
+  if (flat && sweep) {
+    // vertical video: travel sideways across the painting, easing in and out
+    const e = p * p * (3 - 2 * p);
+    x = Math.max(-7.6, Math.min(7.6, sweep.x + sweep.dir * (e * 2 - 1) * sweep.pan));
   }
   // hand-held drift + a small punch-in on the beat
   x += Math.sin(t * 1.3) * 0.03;
@@ -224,6 +230,14 @@ export const Stage: React.FC<{shot: Shot; song: Song; env: number[]; from: numbe
   const useVideo = shot.video && song.clips.includes(shot.video);
   // a painting with nobody on stage: slide and zoom across it instead of orbiting
   const flat = !useVideo && !shot.cast?.length;
+  const portrait = height > width;
+  const wide = shot.cam === 'panL' || shot.cam === 'panR' || shot.cam === 'orbit';
+  const sweep: Sweep | null =
+    portrait && flat
+      ? {x: shot.portrait?.x ?? 0, pan: shot.portrait?.pan ?? (wide ? Math.min(4.5, (0.85 * dur) / fps) : 1), dir: shot.portrait?.dir ?? (shot.cam === 'panL' ? -1 : 1)}
+      : null;
+  // vertical video is about a third as wide: pull the cast together so nobody stands outside the frame
+  const cast = (shot.cast ?? []).map((c) => (portrait ? {...c, x: (c.x ?? 0) * 0.36, scale: (c.scale ?? 1) * 0.7} : c));
 
   // limited-animation lipsync: mouth flaps "on threes" while the singer's line is running and the voice is loud enough
   const v = env[g] ?? 0;
@@ -239,7 +253,7 @@ export const Stage: React.FC<{shot: Shot; song: Song; env: number[]; from: numbe
         </AbsoluteFill>
       ) : null}
       <ThreeCanvas flat width={width} height={height} camera={{fov: FOV, position: [0, 0, CAM_Z], near: 0.1, far: 100}} style={{position: 'absolute', inset: 0}}>
-        <Rig move={useVideo ? 'static' : (shot.cam ?? 'static')} p={p} punch={useVideo ? 0 : punch} t={t} flat={flat} y0={shot.y ?? 0} />
+        <Rig move={useVideo ? 'static' : (shot.cam ?? 'static')} p={p} punch={useVideo ? 0 : punch} t={t} flat={flat} y0={shot.y ?? 0} sweep={sweep} />
         {!useVideo && shot.bg ? <Plate src={staticFile(`${song.dir}/bg/${shot.bg}.jpg`)} cover={flat ? 1.11 : 1.3} /> : null}
         {!useVideo && shot.cast?.some((c) => c.model) ? (
           <>
@@ -250,7 +264,7 @@ export const Stage: React.FC<{shot: Shot; song: Song; env: number[]; from: numbe
         ) : null}
         {!useVideo ? <Fog z={-3} y={-visH(-3) * 0.3} opacity={0.2} t={t} speed={0.11} /> : null}
         {!useVideo
-          ? (shot.cast ?? []).map((c, i) =>
+          ? cast.map((c, i) =>
               c.model ? (
                 <Figure3D key={c.id} c={c} index={i} active={c.id === shot.singer} dim={Boolean(shot.singer) && c.id !== shot.singer} local={local} fps={fps} floorY={-visH(0) / 2 + 0.35} />
               ) : (

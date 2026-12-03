@@ -124,5 +124,41 @@ Nakarat & köprü: ÜSTAT
 
 ---
 
+## Shorts
+
+Each city gets three vertical shorts (1080×1920, 61–74 s) cut from its clip: `anime-clip-kit/out/shorts/<song>-short-<n>.mp4`.
+Vertical videos up to 3 minutes are published as Shorts automatically. Upload them in Studio like any video.
+
+**Release week for one city** (staggered, so the shorts feed the long clip instead of competing with it):
+
+| Day | What |
+|---|---|
+| Tuesday | Short 1 (verse 1 + chorus) |
+| Thursday | Long clip |
+| Friday | Short 2 (verse 2 + bridge) |
+| Sunday | Short 3 (final chorus + outro) |
+
+On every short: **Related video** → the city's long clip (Details → Related video), category Music,
+"Altered or synthetic content: Yes".
+
+### 34 İSTANBUL
+
+| File | Title |
+|---|---|
+| `yedi-tepe-short-1.mp4` | `Gece üç Tarlabaşı, ıslak yine kaldırım | KOD 00 — Yedi Tepe (34 İSTANBUL)` |
+| `yedi-tepe-short-2.mp4` | `Bak gözüme! Sis dağılır, gerçek kalır | KOD 00 — Yedi Tepe (34 İSTANBUL)` |
+| `yedi-tepe-short-3.mp4` | `Üç gölge, yedi tepe, uyumaz bu sokaklar | KOD 00 — Yedi Tepe (34 İSTANBUL)` |
+
+Description for all three:
+
+```
+TR34 İSTANBUL — 'Yedi Tepe' • Şehir Şarkıları
+▶ Klibin tamamı: https://youtu.be/mhv8ksjtQ4U
+
+#KOD00 #TürkçeRap #ŞehirŞarkıları #İstanbul #Shorts
+```
+
+---
+
 ## Never use
 The Suno voice names, or any real artist's name, in titles, descriptions, tags or on screen.

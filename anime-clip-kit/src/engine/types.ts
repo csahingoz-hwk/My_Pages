@@ -38,6 +38,12 @@ export type Shot = {
   fx?: Fx[];
   /** 0..1 - how hard the camera and lights hit the beat. */
   energy?: number;
+  /**
+   * Vertical (9:16) renders of painting-only shots: the camera sweeps sideways across the plate, because only about a
+   * third of its width fits. `x` is the centre of the sweep and `pan` its half-length, in world units (the plate spans
+   * about -11..11); `dir` 1 sweeps left to right. Defaults: centred, a wide sweep for panL/panR/orbit, a small drift otherwise.
+   */
+  portrait?: {x?: number; pan?: number; dir?: 1 | -1};
   /** Show a name tag for this character id. */
   tag?: string;
 };
@@ -66,6 +72,10 @@ export type Song = {
   endAt: number;
   lines: Line[];
   shots: Shot[];
+  /** Licence-plate code of the city (e.g. '34'), shown in the header of vertical shorts. */
+  plate?: string;
+  /** Vertical shorts cut from this clip: [from, to] in seconds, on shot boundaries (see tools/shots.mts). */
+  shorts?: {from: number; to: number}[];
   /** Polished clips that exist in clips/. Shots fall back to the 2.5D stage for anything not listed. */
   clips: string[];
 };

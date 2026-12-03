@@ -116,6 +116,20 @@ Arguments: page, output, seconds, fps, width, height, model. The camera orbits o
 The 3D models (`characters/<id>/3d/`) can also stand on the stage with `cast: [{id, model: 'walk' | 'rap' | 'idle'}]`
 (`src/engine/Figure3D.tsx`), but next to the painted plates they read as 3D; the AI video route looked better.
 
+## Vertical shorts
+
+A song file can list excerpts for YouTube Shorts: `shorts: [{from, to}]` in seconds, on shot boundaries
+(`npx tsx tools/shots.mts <id>` prints them). Each becomes a 1080x1920 composition `<id>-short-<n>`.
+
+```bash
+npx tsx tools/render-shorts.mts yedi-tepe        # all shorts of the song, to out/shorts/
+node tools/stills.mjs yedi-tepe-short-1 out/shorts 30 500 1000   # check framing first
+```
+
+What changes in vertical: video shots are cropped to the centre (lipsync close-ups keep the face); painting-only
+shots sweep sideways across the plate (tune with the shot's `portrait: {x, pan, dir}`); the cast is pulled together;
+captions wrap into short rows above the area the Shorts player covers; the header shows `TR <plate>`, city and title.
+
 ## Shot fields
 
 | Field | Values |
@@ -131,6 +145,7 @@ The 3D models (`characters/<id>/3d/`) can also stand on the stage with `cast: [{
 | `energy` | 0..1, how hard the camera hits the beat |
 | `tag` | character id for a name tag |
 | `video` | polished clip that replaces the stage for this shot |
+| `portrait` | vertical renders only: `{x, pan, dir}` of the sideways sweep across the plate |
 
 `npx tsx tools/shots.mts <id>` prints the resolved shot table.
 

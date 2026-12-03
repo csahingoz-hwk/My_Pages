@@ -28,12 +28,13 @@ export const useDisplayFont = () => {
 
 /** Karaoke caption: the line fills with the singer's colour as it is sung. */
 export const Lyrics: React.FC<{song: Song}> = ({song}) => {
-  const {fps} = useVideoConfig();
+  const {fps, width, height} = useVideoConfig();
   const t = useCurrentFrame() / fps;
   const line = song.lines.find((l) => t >= l.t[0] - 0.12 && t <= l.t[1] + 0.3);
   if (!line) return null;
   const p = interpolate(t, line.t, [0, 1], clamp);
   const inP = interpolate(t, [line.t[0] - 0.12, line.t[0] + 0.06], [0, 1], clamp);
+  if (height > width) return <LyricsTall line={line} p={p} inP={inP} width={width} height={height} />;
   const base: React.CSSProperties = {fontFamily: FONT, fontSize: 40, letterSpacing: 1.5, textTransform: 'uppercase', whiteSpace: 'nowrap', textShadow: OUTLINE};
   return (
     <AbsoluteFill lang="tr" style={{justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 62}}>
@@ -45,11 +46,56 @@ export const Lyrics: React.FC<{song: Song}> = ({song}) => {
   );
 };
 
+/** Splits a lyric into balanced rows of about `max` characters, breaking at spaces. */
+const rows = (text: string, max: number) => {
+  const n = Math.min(4, Math.max(1, Math.ceil(text.length / max)));
+  const words = text.split(' ');
+  const out: string[] = [];
+  let cur = '';
+  for (const w of words) {
+    const target = text.length / n;
+    if (cur && out.length < n - 1 && cur.length + w.length / 2 > target) {
+      out.push(cur);
+      cur = w;
+    } else cur = cur ? `${cur} ${w}` : w;
+  }
+  out.push(cur);
+  return out;
+};
+
+/** Vertical (9:16) caption: the same karaoke fill, stacked in short rows above the area the Shorts player covers. */
+const LyricsTall: React.FC<{line: Song['lines'][number]; p: number; inP: number; width: number; height: number}> = ({line, p, inP, width, height}) => {
+  const list = rows(line.text, 20);
+  const longest = Math.max(...list.map((r) => r.length));
+  const box = width * 0.76;
+  const fontSize = Math.min(width * 0.082, box / (longest * 0.47));
+  const base: React.CSSProperties = {fontFamily: FONT, fontSize, lineHeight: 1.18, letterSpacing: 1.5, textTransform: 'uppercase', whiteSpace: 'nowrap', textShadow: OUTLINE};
+  const total = list.reduce((a, r) => a + r.length, 0);
+  let before = 0;
+  return (
+    <AbsoluteFill lang="tr" style={{justifyContent: 'flex-end', alignItems: 'center', paddingBottom: height * 0.25}}>
+      <div style={{opacity: inP, transform: `translateY(${(1 - inP) * 20}px) skewX(-6deg)`, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+        {list.map((r, i) => {
+          const fill = interpolate(p * total, [before, before + r.length], [0, 1], clamp);
+          before += r.length;
+          return (
+            <div key={i} style={{position: 'relative'}}>
+              <div style={{...base, color: '#f4f6fa'}}>{r}</div>
+              <div style={{...base, color: characters[line.who]?.color ?? '#fff', position: 'absolute', left: 0, top: 0, width: `${fill * 100}%`, overflow: 'hidden'}}>{r}</div>
+            </div>
+          );
+        })}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 /** Opening title and end card. */
-export const Titles: React.FC<{song: Song}> = ({song}) => {
-  const {fps, durationInFrames} = useVideoConfig();
+export const Titles: React.FC<{song: Song; total?: number}> = ({song, total}) => {
+  const {fps, durationInFrames, width, height} = useVideoConfig();
   const t = useCurrentFrame() / fps;
-  const end = durationInFrames / fps;
+  const end = (total ?? durationInFrames) / fps;
+  const k = height > width ? 0.62 : 1;
   const [a, b] = t >= song.endAt ? [song.endAt, end] : song.titleAt;
   if (t < a || t > b) return null;
   const o = Math.min(interpolate(t, [a, a + 0.5], [0, 1], clamp), interpolate(t, [b - 0.6, b], [1, 0], clamp));
@@ -57,8 +103,8 @@ export const Titles: React.FC<{song: Song}> = ({song}) => {
   return (
     <AbsoluteFill lang="tr" style={{justifyContent: 'center', alignItems: 'center', opacity: o}}>
       <div style={{textAlign: 'center', transform: `scale(${grow})`, fontFamily: FONT, textTransform: 'uppercase', color: '#f4f6fa', textShadow: OUTLINE}}>
-        <div style={{fontSize: 104, letterSpacing: 6, lineHeight: 1}}>{song.title}</div>
-        {song.subtitle ? <div style={{fontSize: 40, letterSpacing: 26, marginTop: 14, color: '#ffb84a'}}>{song.subtitle}</div> : null}
+        <div style={{fontSize: 104 * k, letterSpacing: 6 * k, lineHeight: 1.05, padding: '0 40px'}}>{song.title}</div>
+        {song.subtitle ? <div style={{fontSize: 40, letterSpacing: 26 * k, marginTop: 14, color: '#ffb84a'}}>{song.subtitle}</div> : null}
       </div>
     </AbsoluteFill>
   );
@@ -101,10 +147,14 @@ export const ShotFx: React.FC<{shot: Shot; song: Song; from: number}> = ({shot, 
 };
 
 /** Always-on finish: vignette and cinema bars. */
-export const Finish: React.FC = () => (
-  <AbsoluteFill>
-    <AbsoluteFill style={{background: 'radial-gradient(ellipse at center, transparent 55%, rgba(2,4,8,.72) 100%)'}} />
-    <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 26, background: '#020408'}} />
-    <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 26, background: '#020408'}} />
-  </AbsoluteFill>
-);
+export const Finish: React.FC = () => {
+  const {width, height} = useVideoConfig();
+  const bars = width > height;
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse at center, transparent 55%, rgba(2,4,8,.72) 100%)'}} />
+      {bars ? <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 26, background: '#020408'}} /> : null}
+      {bars ? <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 26, background: '#020408'}} /> : null}
+    </AbsoluteFill>
+  );
+};

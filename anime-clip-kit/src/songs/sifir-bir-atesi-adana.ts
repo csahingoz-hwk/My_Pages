@@ -10,6 +10,7 @@ export const song: Song = {
   title: 'Sıfır Bir Ateşi',
   subtitle: 'Adana',
   dir: 'songs/sifir-bir-atesi-adana',
+  plate: '01',
   duration: 235.22,
   fps: 24,
   beatAnchors: [

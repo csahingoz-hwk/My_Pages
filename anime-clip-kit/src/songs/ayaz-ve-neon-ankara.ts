@@ -31,6 +31,7 @@ export const song: Song = {
   title: 'Ayaz ve Neon',
   subtitle: 'Ankara',
   dir: 'songs/ayaz-ve-neon-ankara',
+  plate: '06',
   duration: 230.83,
   fps: 24,
   // downbeats from the Suno timing map; the tempo drifts slightly between sections

@@ -10,6 +10,7 @@ export const song: Song = {
   title: "Kordon'da Barut",
   subtitle: 'İzmir',
   dir: 'songs/kordonda-barut-izmir',
+  plate: '35',
   duration: 221.64,
   fps: 24,
   beatAnchors: [
